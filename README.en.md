@@ -1,16 +1,17 @@
+<p align="center">
 <picture>
   <source media="(max-width: 600px)" srcset="./assets/header-compact.svg">
   <img src="./assets/header.svg" width="100%" alt="YuXun Wang · AI Agents × Hardware · Keep coding, keep thinking.">
 </picture>
+</p>
 
 <p align="center">
-  <a href="https://github.com/wangyuxun6699"><strong>简体中文</strong></a> &nbsp; · &nbsp;
-  <a href="https://github.com/wangyuxun6699/learn_claude_code_langchain">Agent Harness</a> &nbsp; · &nbsp;
-  <a href="https://github.com/wangyuxun6699/wangyuxun6699/blob/main/CONTRIBUTIONS.md">Merged PRs</a> &nbsp; · &nbsp;
+  <a href="https://github.com/wangyuxun6699"><strong>简体中文</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/wangyuxun6699/wangyuxun6699/blob/main/CONTRIBUTIONS.md">Merged PRs</a> &nbsp;·&nbsp;
   <a href="https://blog.csdn.net/kisbad">CSDN</a>
 </p>
 
-I build **coding agents** and **hardware design tools**. I work with **LangChain** and **LangGraph** in Python, and build the interfaces with FastAPI and Vue.
+I build **coding agents** and **hardware design tools**. I work with **LangChain** and **LangGraph** in Python, and build [interactive workbenches](https://github.com/ichliebewxy/Agent_Console/pull/41) with FastAPI and Vue.
 
 ## <img src="./assets/agents.svg" width="26" height="26" align="absmiddle" alt=""> Agent engineering
 
@@ -34,10 +35,10 @@ I also built the [VibeBoard workbench](https://github.com/wangyuxun6699/vibebora
 - **[TradingAgents-astock #83](https://github.com/simonlin1212/TradingAgents-astock/pull/83)**　Adapted structured output to DeepSeek and MiniMax tool-calling capabilities. [#75](https://github.com/simonlin1212/TradingAgents-astock/pull/75) and [#84](https://github.com/simonlin1212/TradingAgents-astock/pull/84) fixed invalid news-tool inputs and stuck decision reviews.
 - **[MigoXLab / webqa-agent #145](https://github.com/MigoXLab/webqa-agent/pull/145)**　Fixed Flash engine startup on Windows by handling platform-specific signals and resolving MCP executables before launching them.
 
-[**48 merged PRs across 8 public repositories →**](https://github.com/wangyuxun6699/wangyuxun6699/blob/main/CONTRIBUTIONS.md)　·　[Live results on GitHub](https://github.com/search?q=author%3Awangyuxun6699+is%3Apr+is%3Amerged+is%3Apublic&type=pullrequests)
+[**48 merged PRs · 8 repos →**](https://github.com/wangyuxun6699/wangyuxun6699/blob/main/CONTRIBUTIONS.md) · [Live search](https://github.com/search?q=author%3Awangyuxun6699+is%3Apr+is%3Amerged+is%3Apublic&type=pullrequests)
 
 ## <img src="./assets/writing.svg" width="26" height="26" align="absmiddle" alt=""> Writing in Chinese
 
-I remember using BFS in C++ to find the largest connected component in a grid, then sketching all four AVL rotations on paper. That same interest in state led to [an experiment with retries](https://github.com/ichliebewxy/Agent_Console/pull/37). If a tool writes a file and then times out, will the next attempt write it twice?
+I started with [C++ and competitive programming](https://blog.csdn.net/kisbad/article/details/159437144). I remember using BFS to find the largest connected component in a grid, then sketching all four AVL rotations on paper. That same interest in state led to [an experiment with retries](https://github.com/ichliebewxy/Agent_Console/pull/37). I simulated a timeout after a write and verified that two attempts produced just one write.
 
-[My C++ roots](https://blog.csdn.net/kisbad/article/details/159437144) · [Resuming a workflow](https://blog.csdn.net/kisbad/article/details/163353753) · [Debugging with LangSmith](https://blog.csdn.net/kisbad/article/details/163474766) · [Agent evaluations](https://blog.csdn.net/kisbad/article/details/163605182)
+[Recovery](https://blog.csdn.net/kisbad/article/details/163353753) · [LangSmith traces](https://blog.csdn.net/kisbad/article/details/163474766) · [Evals](https://blog.csdn.net/kisbad/article/details/163605182)
