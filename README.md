@@ -1,7 +1,7 @@
 <p>
   <a href="#user-content-vibehard"><picture>
-    <source media="(max-width: 620px)" srcset="./assets/module-compact.svg">
-    <img src="./assets/module.svg" width="100%" alt="王宇讯 · 编程智能体与硬件开发工具。点击观看 VibeHard 的 72 × 48 mm 双摄核心板演示。 Python · C++ · TypeScript · LangChain · LangGraph · FastAPI · Vue.js · Docker">
+    <source media="(max-width: 620px)" srcset="./assets/vibehard-layers-compact.svg">
+    <img src="./assets/vibehard-layers.svg" width="100%" alt="王宇讯 · 编程智能体与硬件开发工具。VibeHard 的 72 × 48 mm 双摄核心板逐层展开后合拢。点击观看完整演示。 Python · C++ · TypeScript · LangChain · LangGraph · FastAPI · Vue.js · Docker">
   </picture></a>
 </p>
 

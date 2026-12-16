@@ -1,7 +1,7 @@
 <p>
   <a href="#vibehard"><picture>
-    <source media="(max-width: 620px)" srcset="./assets/module-compact.svg">
-    <img src="./assets/module.svg" width="100%" alt="YuXun Wang · Coding agents and hardware. Watch VibeHard’s 72 × 48 mm dual-camera board demo. Python · C++ · TypeScript · LangChain · LangGraph · FastAPI · Vue.js · Docker">
+    <source media="(max-width: 620px)" srcset="./assets/vibehard-layers-compact.svg">
+    <img src="./assets/vibehard-layers.svg" width="100%" alt="YuXun Wang · Coding agents and hardware. The six layers of VibeHard’s 72 × 48 mm dual-camera PCB separate and reassemble. Watch the full demo. Python · C++ · TypeScript · LangChain · LangGraph · FastAPI · Vue.js · Docker">
   </picture></a>
 </p>
 
