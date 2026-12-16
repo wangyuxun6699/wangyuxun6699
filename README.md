@@ -5,12 +5,13 @@
   </picture></a>
 </p>
 
-[English](https://github.com/wangyuxun6699/wangyuxun6699/blob/main/README.en.md) &nbsp;·&nbsp; [合并记录](https://github.com/wangyuxun6699/wangyuxun6699/blob/main/CONTRIBUTIONS.md) &nbsp;·&nbsp; [CSDN](https://blog.csdn.net/kisbad)
+[English](https://github.com/wangyuxun6699/wangyuxun6699/blob/main/README.en.md) · [检索评测](#user-content-知识库检索与评测) · [精选 PR](#user-content-代表性开源贡献) · [合并记录](https://github.com/wangyuxun6699/wangyuxun6699/blob/main/CONTRIBUTIONS.md) · [CSDN](https://blog.csdn.net/kisbad)
 
-我是王宇讯，做**编程智能体**和**硬件设计工具**。我熟悉 **LangChain 和 LangGraph**，用 Python 写 Agent 运行时。
+我是王宇讯，做**编程智能体、检索系统和硬件设计工具**。我熟悉 **LangChain 和 LangGraph**，用 Python 把模型接到知识库和 MCP 工具上，让多步任务能在中断后从检查点继续。
 
-[Agent Console](https://github.com/ichliebewxy/Agent_Console) 已合并我提交的 [35 个 PR](https://github.com/ichliebewxy/Agent_Console/pulls?q=is%3Apr+author%3Awangyuxun6699+is%3Amerged)，涉及工作流恢复、知识库检索和会话管理。<br>
-在[这段 50 秒的演示](#user-content-vibehard)里，我用独立开发的 VibeHard 设计了一块双摄核心板，从器件选型一直做到六层 PCB 布线。
+优化企业知识库检索时，我把重排耗时从 **12.6 秒降到 2.8 秒**。在 [Agent Console](https://github.com/ichliebewxy/Agent_Console) 里，我主要解决工具超时、工作流恢复和检索证据不全的问题。
+
+我也独立开发了 [VibeHard](#user-content-vibehard)。这段 **50 秒的演示**里，我用它设计了一块双摄核心板，从器件选型一直做到六层 PCB 布线。
 
 ## 编程智能体
 
@@ -30,9 +31,21 @@
 
 还有一种情况更棘手。日志只记了开始，外部系统到底有没有写成功？这时程序会暂停，等人核实后再决定要不要重试。
 
+复制文件时程序崩溃，用户可能只拿到半个工作区。我把[工作区提交](https://github.com/ichliebewxy/Agent_Console/pull/16)改成先在独立目录准备完整版本，再原子切换版本指针。即使复制中断，用户也能打开完整的上一版。
+
 我还接入了 [LangChain 会话检查点](https://github.com/ichliebewxy/Agent_Console/pull/42)，让本轮权限和召回的记忆只在调用模型时生效。重做 [Vue 工作台](https://github.com/ichliebewxy/Agent_Console/pull/41)时，我把目录、权限和验收条件放到输入框旁边。手机上点开任务详情，就能看到刚才调用过哪些工具。
 
-### 检索命中了，证据够用吗？
+## 知识库检索与评测
+
+### 企业知识库 · 从摘要找回正文
+
+我清洗了 8,600 多份 Confluence 页面、Word 文档和 Markdown 文件，参与了从 Chroma 到 Milvus 的迁移。检索时，排在前面的结果有时全是摘要。模型知道该看哪份文档，却看不到具体的操作步骤。我改用文档 ID 找回对应的正文片段，再交给重排模型筛选。
+
+我整理了 **300 道业务问题**做评测。引入 `bge-reranker-v2-m3` 后，文档切片的 **Recall@5 从 94% 提高到 99.3%**。接着我把每次送去重排的候选片段从 50 个减到 20 个。重排耗时从 **12.6 秒降至 2.8 秒**，召回率仍在 **98% 以上**。
+
+上线后，我把每次查询召回的片段、耗时和用户反馈记在一起。有人反馈答案不对时，可以沿着记录查到原文在哪一步被漏掉了。我也参与了服务的 Kubernetes 部署，用 Prometheus 和 Grafana 监控运行状态。
+
+### Agent Console · 检索命中了，证据够用吗？
 
 我通过 FastAPI 接口上传了 5 份技术文档，用 [32 道题评测检索效果](https://github.com/ichliebewxy/Agent_Console/pull/39)。有一道题问同名文档什么时候切换版本，还问排障时要检查哪个文件的写权限。Milvus 把版本切换的说明排在第一，前五条里却找不到文件名。只看 Hit@5，这道题已经算命中。
 
@@ -47,7 +60,7 @@
 
 在[这组 LangSmith 对照实验](https://github.com/ichliebewxy/Agent_Console/pull/40)里，基线和最终版本都答对了 **24/24** 道可答题。剩下 8 道题，文档里压根没有答案。基线模型有三次先说不知道，接着又猜了一个答案。加上证据核验和按需补检后，正确拒答从 **5/8 提高到 8/8**。
 
-## 硬件开发工具
+## 硬件与设计工具
 
 ### [VibeHard](https://ldcx.tech/vibehard)
 
@@ -63,22 +76,33 @@ https://github.com/user-attachments/assets/13885e61-ffdd-4156-a32a-5bc788998030
 
 给开发板[预装兼容的配网固件](https://github.com/wangyuxun6699/vibeborad_ts/pull/4)后，网页就能通过 USB 让板子扫描附近网络。等密码验证通过，板子通过 DHCP 拿到 IP 地址，烧录按钮才会亮起来。我用 Windows 上的 Edge 浏览器接了一块 ESP32-S3，实测了输错密码时的拦截、烧录和重启后联网，后来又接入了[首次烧录后的蓝牙配网和定向 OTA 更新](https://github.com/wangyuxun6699/vibeborad_ts/pull/5)。
 
-## 我提交的开源改动
+### 城市规划图生成 Agent
 
-<p align="center">
-  <a href="https://github.com/wangyuxun6699/wangyuxun6699/blob/main/CONTRIBUTIONS.md"><picture>
-    <source media="(max-width: 620px)" srcset="./assets/monthly-compact.svg">
-    <img src="./assets/monthly.svg" width="100%" alt="8 个公开仓库合并了我提交的 48 个 PR，其中 41 个合入上游。2026 年 6 月至 12 月 15 日每月分别合并 2、8、1、26、0、1、10 个。">
-  </picture></a>
-</p>
+我参与开发了一套把自然语言需求转成城市规划图的工具。Agent 从描述里提取功能分区、道路布局和建筑风格，生成方案时还要考虑容积率、控规和用地红线。
 
-截至 2026 年 12 月 15 日，我有 **48 个 PR** 合入 8 个公开仓库。其中 41 个合入上游项目，7 个合入个人仓库。
+我用 QGIS 和 OpenStreetMap 整理城市鸟瞰图和配套文字，用这些图文数据训练 SDXL 1.0，再通过 FastAPI 把服务部署到内网。规划人员可以审核生成的方案，导出 PDF 或 DXF 图纸。
 
-- **[OpenBMB / PilotDeck #357](https://github.com/OpenBMB/PilotDeck/pull/357)**　项目放在 D 盘，工作区选择器却一直困在 C 盘的用户目录。我加了盘符列表，也让直接输入 `D:` 的用户能看到目录提示。
-- **[TradingAgents-astock #83](https://github.com/simonlin1212/TradingAgents-astock/pull/83)**　有些 DeepSeek 和 MiniMax 模型支持工具调用，却不接受默认的 `tool_choice` 参数。我按模型能力选择结构化输出方式，保留原来的字段约束。另外两次修改分别处理了[新闻工具把概念词当成股票代码](https://github.com/simonlin1212/TradingAgents-astock/pull/75)和[历史决策长期卡在待结算状态](https://github.com/simonlin1212/TradingAgents-astock/pull/84)的问题。
-- **[MigoXLab / webqa-agent #145](https://github.com/MigoXLab/webqa-agent/pull/145)**　Flash 引擎在 Windows 上启动失败。先是系统没有 `SIGHUP`，解决后又找不到 MCP 命令。我让程序只注册系统支持的信号，并在创建子进程前解析出实际的 `.cmd` 路径。
+## 代表性开源贡献
 
-[按项目查看全部 48 个 PR](https://github.com/wangyuxun6699/wangyuxun6699/blob/main/CONTRIBUTIONS.md) · [查看 GitHub 最新合并记录](https://github.com/search?q=author%3Awangyuxun6699+is%3Apr+is%3Amerged+is%3Apublic&type=pullrequests)
+**替换知识库文档时，旧版仍可检索** · [Agent Console #11](https://github.com/ichliebewxy/Agent_Console/pull/11)
+
+上传同名文档时，如果向量只写了一半，旧文档还能搜到吗？我给每次上传分配独立的版本号，等原文件、Milvus 向量和父文本块全部写完，才更新 SQLite 里的版本指针。我在生成向量、写入向量、保存父块和提交事务时分别模拟故障，确认失败后旧版仍可检索，重试成功后只会命中新版。
+
+**避免并发请求覆盖聊天记录** · [Agent Console #12](https://github.com/ichliebewxy/Agent_Console/pull/12)
+
+连发两个问题时，两次请求可能读到同一份聊天记录，后一轮写入时就会覆盖前一轮。我让每次请求在读取历史前先拿到会话锁，存完回复再释放。不同会话仍能并行。我给普通和流式接口都加了并发测试，确认两问两答按顺序完整保存。
+
+**适配 DeepSeek 和 MiniMax 的结构化输出** · [TradingAgents-astock #83](https://github.com/simonlin1212/TradingAgents-astock/pull/83)
+
+用真实 API 对照测试时，我发现 DeepSeek V4 和 Reasoner 接受工具定义，却会拒绝 LangChain 用来强制指定工具的 `tool_choice`。我给模型加了能力表，让这两类模型保留输出字段约束，省去强制调用参数。MiniMax M2 系列则保留 `tool_choice`，并启用 `reasoning_split` 分离推理过程和最终报告。
+
+**让 Windows 用户能跨盘选择工作区** · [OpenBMB / PilotDeck #357](https://github.com/OpenBMB/PilotDeck/pull/357)
+
+项目放在 D 盘，选择器却只能从 C 盘的用户目录往下找。我给文件浏览接口加了盘符列表，在任意盘的根目录点“上一级”就能换盘。直接输入 `D:` 时，选择器会自动补上反斜杠，列出 D 盘下的文件夹。
+
+**修复 Windows 上的浏览器自动化启动故障** · [MigoXLab / webqa-agent #145](https://github.com/MigoXLab/webqa-agent/pull/145)
+
+Windows 没有 `SIGHUP`，Flash 引擎注册信号时就会退出。修好后，我又发现它启动不了 `chrome-devtools-mcp`。我让引擎只处理系统支持的信号，并在创建子进程前用 `shutil.which()` 定位 `.cmd` 启动脚本，还补了 5 个测试，覆盖信号注册与恢复、命令缺失和指定绝对路径等情况。
 
 ## 从 C++ 到技术写作
 

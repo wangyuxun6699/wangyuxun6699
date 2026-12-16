@@ -2,11 +2,11 @@
 
 # 已合并的公开 PR
 
-截至 2026 年 12 月 15 日，[@wangyuxun6699](https://github.com/wangyuxun6699) 提交的 **48 个 PR** 已合并到 **8 个公开仓库**。其中 41 个合入其他账号或组织的仓库，7 个合入个人仓库。日期以 GitHub 的合并时间（UTC）为准。
+以下 PR 按项目整理，日期采用 GitHub 记录的合并时间（UTC）。
 
-## 上游项目 · 41
+## 上游项目
 
-### [ichliebewxy/Agent_Console](https://github.com/ichliebewxy/Agent_Console) · 35
+### [ichliebewxy/Agent_Console](https://github.com/ichliebewxy/Agent_Console)
 
 **会话隔离与记忆**
 
@@ -63,7 +63,7 @@
 | 2026-07-25 | [#5](https://github.com/ichliebewxy/Agent_Console/pull/5) | 优化后端处理流程、评分模型和前端展示 |
 | 2026-06-14 | [#3](https://github.com/ichliebewxy/Agent_Console/pull/3) | 完善 README |
 
-### [simonlin1212/TradingAgents-astock](https://github.com/simonlin1212/TradingAgents-astock) · 3
+### [simonlin1212/TradingAgents-astock](https://github.com/simonlin1212/TradingAgents-astock)
 
 | 合并时间 | PR | 改动 |
 | --- | --- | --- |
@@ -71,33 +71,33 @@
 | 2026-07-10 | [#75](https://github.com/simonlin1212/TradingAgents-astock/pull/75) | 校验新闻工具参数，允许 Agent 修正参数后继续 |
 | 2026-07-30 | [#84](https://github.com/simonlin1212/TradingAgents-astock/pull/84) | 规范股票代码，修复历史决策长期待结算的问题 |
 
-### [OpenBMB/PilotDeck](https://github.com/OpenBMB/PilotDeck) · 1
+### [OpenBMB/PilotDeck](https://github.com/OpenBMB/PilotDeck)
 
 | 合并时间 | PR | 改动 |
 | --- | --- | --- |
 | 2026-07-07 | [#357](https://github.com/OpenBMB/PilotDeck/pull/357) | 支持 Windows 盘符切换及路径归一化 |
 
-### [MigoXLab/webqa-agent](https://github.com/MigoXLab/webqa-agent) · 1
+### [MigoXLab/webqa-agent](https://github.com/MigoXLab/webqa-agent)
 
 | 合并时间 | PR | 改动 |
 | --- | --- | --- |
 | 2026-07-02 | [#145](https://github.com/MigoXLab/webqa-agent/pull/145) | 修复 Windows 下的信号处理和 MCP 子进程启动 |
 
-### [allwayso/InstaMate](https://github.com/allwayso/InstaMate) · 1
+### [allwayso/InstaMate](https://github.com/allwayso/InstaMate)
 
 | 合并时间 | PR | 改动 |
 | --- | --- | --- |
 | 2026-09-23 | [#17](https://github.com/allwayso/InstaMate/pull/17) | 同步作品展示和本地生成流程 |
 
-## 个人仓库 · 7
+## 个人仓库
 
-### [wangyuxun6699/learn_claude_code_langchain](https://github.com/wangyuxun6699/learn_claude_code_langchain) · 1
+### [wangyuxun6699/learn_claude_code_langchain](https://github.com/wangyuxun6699/learn_claude_code_langchain)
 
 | 合并时间 | PR | 改动 |
 | --- | --- | --- |
 | 2026-08-03 | [#1](https://github.com/wangyuxun6699/learn_claude_code_langchain/pull/1) | 实现定时任务调度器 |
 
-### [wangyuxun6699/vibeborad_ts](https://github.com/wangyuxun6699/vibeborad_ts) · 5
+### [wangyuxun6699/vibeborad_ts](https://github.com/wangyuxun6699/vibeborad_ts)
 
 | 合并时间 | PR | 改动 |
 | --- | --- | --- |
@@ -107,7 +107,7 @@
 | 2026-12-01 | [#2](https://github.com/wangyuxun6699/vibeborad_ts/pull/2) | 移植 Luckfox Aura 应用商店 |
 | 2026-11-30 | [#1](https://github.com/wangyuxun6699/vibeborad_ts/pull/1) | 统一三平台 USB 烧录流程和本地部署说明 |
 
-### [wangyuxun6699/Agent_Console](https://github.com/wangyuxun6699/Agent_Console) · 1
+### [wangyuxun6699/Agent_Console](https://github.com/wangyuxun6699/Agent_Console)
 
 | 合并时间 | PR | 改动 |
 | --- | --- | --- |
