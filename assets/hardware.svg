@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44">
-<rect width="44" height="44" rx="11" fill="#0b263c"/>
-<rect width="42.6" height="42.6" x=".7" y=".7" rx="10" fill="none" stroke="#2b5769" stroke-width="1.4"/>
-<g transform="translate(6 6)" fill="none" stroke="#64f3d4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
-<rect x="6.5" y="6.5" width="19" height="19" rx="3.2"/><rect x="12" y="12" width="8" height="8" rx="1.2" stroke="white"/><path d="M12 3v3m8 -3v3m-8 20v3m8 -3v3M3 12h3m-3 8h3m20 -8h3m-3 8h3"/>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44">
+<defs><filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.3"/></filter>
+<linearGradient id="g" x2="0.65" y2="1"><stop stop-color="#fff"/><stop offset=".52" stop-color="#d099ff"/><stop offset="1" stop-color="#9380ff"/></linearGradient>
+<g id="symbol" fill="none" stroke="url(#g)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"><rect x="11" y="11" width="22" height="22" rx="4"/><rect x="17" y="17" width="10" height="10" rx="1"/><path d="M18 6v5m8 -5v5m-8 22v5m8 -5v5M6 18h5m-5 8h5m22 -8h5m-5 8h5"/></g></defs>
+<rect x="1" y="1" width="42" height="42" rx="11" fill="#111335" stroke="#d099ff" stroke-width="1.4"/>
+<use href="#symbol" filter="url(#b)"/><use href="#symbol"/>
 </svg>
