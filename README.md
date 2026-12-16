@@ -13,7 +13,8 @@
 
 我是王宇讯，做**编程智能体**和**硬件设计工具**。我熟悉 **LangChain 和 LangGraph**，用 Python 写 Agent 运行时。
 
-[Agent Console](https://github.com/ichliebewxy/Agent_Console) 已合并我提交的 [35 个 PR](https://github.com/ichliebewxy/Agent_Console/pulls?q=is%3Apr+author%3Awangyuxun6699+is%3Amerged)，涉及工作流恢复、知识库检索和会话管理。我还独立开发了 VibeHard，可以直接看[双摄核心板设计演示（50 秒）](#user-content-vibehard)。
+[Agent Console](https://github.com/ichliebewxy/Agent_Console) 已合并我提交的 [35 个 PR](https://github.com/ichliebewxy/Agent_Console/pulls?q=is%3Apr+author%3Awangyuxun6699+is%3Amerged)，涉及工作流恢复、知识库检索和会话管理。<br>
+在[这段 50 秒的演示](#user-content-vibehard)里，我用独立开发的 VibeHard 设计了一块双摄核心板，从器件选型一直做到六层 PCB 布线。
 
 <p align="center">
   <picture>
