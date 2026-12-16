@@ -11,9 +11,9 @@
   <a href="https://blog.csdn.net/kisbad"><picture><source media="(max-width: 460px)" srcset="./assets/blog-compact.svg"><img src="./assets/blog.svg" alt="CSDN"></picture></a>
 </p>
 
-我是 YuXun，做**编程智能体**和**硬件设计工具**。我熟悉 **LangChain 和 LangGraph**，用 Python 写 Agent 运行时，用 FastAPI 和 Vue 做交互。
+我是王宇讯，做**编程智能体**和**硬件设计工具**。我熟悉 **LangChain 和 LangGraph**，用 Python 写 Agent 运行时。
 
-[Agent Console](https://github.com/ichliebewxy/Agent_Console) 已合并我提交的 [35 个 PR](https://github.com/ichliebewxy/Agent_Console/pulls?q=is%3Apr+author%3Awangyuxun6699+is%3Amerged)。我在这个项目里做了工作流恢复、知识库检索和会话管理。硬件这边，我独立开发了 [VibeHard](#vibehard)，下面有一段 50 秒的双摄核心板设计演示。
+[Agent Console](https://github.com/ichliebewxy/Agent_Console) 已合并我提交的 [35 个 PR](https://github.com/ichliebewxy/Agent_Console/pulls?q=is%3Apr+author%3Awangyuxun6699+is%3Amerged)，涉及工作流恢复、知识库检索和会话管理。我还独立开发了 VibeHard，可以直接看[双摄核心板设计演示（50 秒）](#user-content-vibehard)。
 
 <p align="center">
   <picture>
@@ -44,7 +44,7 @@
 
 ### 检索命中了，证据够用吗？
 
-我拿 5 份技术文档做了 [32 道题的检索评测](https://github.com/ichliebewxy/Agent_Console/pull/39)。有一道题问同名文档什么时候切换版本，还问排障时要检查哪个文件的写权限。Milvus 把版本切换的说明排在第一，前五条里却找不到文件名。只看 Hit@5，这道题已经算命中。
+我通过 FastAPI 接口上传了 5 份技术文档，用 [32 道题评测检索效果](https://github.com/ichliebewxy/Agent_Console/pull/39)。有一道题问同名文档什么时候切换版本，还问排障时要检查哪个文件的写权限。Milvus 把版本切换的说明排在第一，前五条里却找不到文件名。只看 Hit@5，这道题已经算命中。
 
 类似的情况出现了三次。纯向量检索在 24 道可答题上全部命中，找齐证据的只有 21 道。我让系统逐条核对引文，缺哪一问就补查哪一问。补查一次后，系统找到了写着 `data/parent_chunks.json` 的那段排障说明。
 
