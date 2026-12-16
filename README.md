@@ -35,7 +35,7 @@
 
 ### [Coding Agent Harness](https://github.com/wangyuxun6699/learn_claude_code_langchain) · 从一次工具调用到任务恢复
 
-我把 Claude Code 这类编程智能体的运行机制拆成了 **17 章**，每章都有能跑的 Python 代码。[第一章](https://github.com/wangyuxun6699/learn_claude_code_langchain/tree/main/s01_agent_loop)很短，给 `create_agent` 一个命令行工具就能看到模型执行命令、读回结果，再决定下一步。
+我把 Claude Code 这类编程智能体的运行机制用langchain框架拆成了 **17 章**，每章都有能跑的 Python 代码。[第一章](https://github.com/wangyuxun6699/learn_claude_code_langchain/tree/main/s01_agent_loop)很短，给 `create_agent` 一个命令行工具就能看到模型执行命令、读回结果，再决定下一步。
 
 [第 16 章的断点恢复](https://github.com/wangyuxun6699/learn_claude_code_langchain/tree/main/s16_workflow_runtime)解决了一个很费钱的问题。几个 Agent 并行审查不同模块，汇总意见时出了错，重跑一次就得再付一遍审查费用。为此，我把每次调用的结果写进运行日志。带着原来的 `runId` 续跑时，参数没变的调用可以直接复用结果。
 
