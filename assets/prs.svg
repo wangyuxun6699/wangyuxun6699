@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="34" viewBox="0 0 128 34" role="img" aria-label="Merged PRs"><defs>
- <linearGradient id="stroke" x2=".8" y2="1"><stop stop-color="#d193ff"/><stop offset="1" stop-color="#50539c"/></linearGradient>
- <linearGradient id="bg" x2="1" y2=".1"><stop stop-color="#161e3c"/><stop offset="1" stop-color="#0d122a"/></linearGradient>
- <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter>
- </defs><style>@media(prefers-reduced-motion:no-preference){.pulse{animation:glow 5s linear infinite}}@keyframes glow{to{stroke-dashoffset:-100}}</style>
- <rect x=".8" y=".8" width="126.4" height="32.4" rx="11" stroke-width="1.6" stroke="url(#stroke)" fill="url(#bg)"/>
- <rect class="pulse" x=".9" y=".9" width="126.2" height="32.2" rx="11" stroke-width="1.65" stroke="#d193ff" fill="none" stroke-dasharray="12 88" pathLength="100"/>
- <g transform="translate(10 7)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8" stroke="#d193ff"><g filter="url(#blur)"><circle cx="5" cy="5" r="2.5"/><circle cx="5" cy="15" r="2.5"/><circle cx="15" cy="15" r="2.5"/><path d="M5 7v5M5 8c0 4 10 0 10 5"/><path d="M13 6l2 2 4-5"/></g><circle cx="5" cy="5" r="2.5"/><circle cx="5" cy="15" r="2.5"/><circle cx="15" cy="15" r="2.5"/><path d="M5 7v5M5 8c0 4 10 0 10 5"/><path d="M13 6l2 2 4-5"/></g>
- <text font-family="Segoe UI,Arial,sans-serif" font-size="14.2" font-weight="600" x="36" y="22" fill="#f0f5ff">Merged PRs</text></svg>

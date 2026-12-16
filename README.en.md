@@ -1,28 +1,17 @@
-<p align="center">
-  <picture>
-    <source media="(max-width: 600px)" srcset="./assets/header-compact.svg">
-    <img src="./assets/header.svg" width="100%" alt="YuXun Wang · AI Agents × Hardware · Keep coding, keep thinking.">
-  </picture>
+<p>
+  <a href="#vibehard"><picture>
+    <source media="(max-width: 620px)" srcset="./assets/module-compact.svg">
+    <img src="./assets/module.svg" width="100%" alt="YuXun Wang · Coding agents and hardware. Watch VibeHard’s 72 × 48 mm dual-camera board demo. Python · C++ · TypeScript · LangChain · LangGraph · FastAPI · Vue.js · Docker">
+  </picture></a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/wangyuxun6699"><picture><source media="(max-width: 460px)" srcset="./assets/chinese-compact.svg"><img src="./assets/chinese.svg" alt="简体中文"></picture></a>
-  <a href="https://github.com/wangyuxun6699/wangyuxun6699/blob/main/CONTRIBUTIONS.md"><picture><source media="(max-width: 460px)" srcset="./assets/prs-compact.svg"><img src="./assets/prs.svg" alt="Merged PRs"></picture></a>
-  <a href="https://blog.csdn.net/kisbad"><picture><source media="(max-width: 460px)" srcset="./assets/blog-compact.svg"><img src="./assets/blog.svg" alt="CSDN"></picture></a>
-</p>
+[中文](https://github.com/wangyuxun6699) &nbsp;·&nbsp; [Merged PRs](https://github.com/wangyuxun6699/wangyuxun6699/blob/main/CONTRIBUTIONS.md) &nbsp;·&nbsp; [CSDN](https://blog.csdn.net/kisbad)
 
 I’m YuXun Wang. I build **coding agents** and **hardware design tools**. I use **LangChain and LangGraph** to write agent runtimes in Python, with FastAPI and Vue for the web interface.
 
 [Agent Console](https://github.com/ichliebewxy/Agent_Console) has merged [35 of my PRs](https://github.com/ichliebewxy/Agent_Console/pulls?q=is%3Apr+author%3Awangyuxun6699+is%3Amerged), including work on workflow recovery, document retrieval and session management. I also built [VibeHard](#vibehard) independently. There’s a 50-second demo below that follows the design of a dual-camera board.
 
-<p align="center">
-  <picture>
-    <source media="(max-width: 600px)" srcset="./assets/technologies-compact.svg">
-    <img src="./assets/technologies.svg" width="100%" alt="Python · LangChain · LangGraph · FastAPI · Vue.js · TypeScript · C++ · Docker">
-  </picture>
-</p>
-
-## <img src="./assets/agents.svg" width="29" height="29" align="absmiddle" alt=""> Coding agents
+## Coding agents
 
 ### [Coding Agent Harness](https://github.com/wangyuxun6699/learn_claude_code_langchain) · From one tool to a resumable workflow
 
@@ -52,14 +41,14 @@ This happened three times. Vector search returned a relevant passage for all 24 
 
 <p align="center">
   <a href="https://github.com/ichliebewxy/Agent_Console/pull/40"><picture>
-    <source media="(max-width: 600px)" srcset="./assets/rag-compact.svg">
-    <img src="./assets/rag.svg" width="100%" alt="LangSmith evaluation on 32 questions. Both runs answered 24 of 24 correctly. Correct abstentions rose from 5 of 8 to 8 of 8.">
+    <source media="(max-width: 620px)" srcset="./assets/retrieval-compact-en.svg">
+    <img src="./assets/retrieval-en.svg" width="100%" alt="LangSmith evaluation on 32 questions. The baseline missed N01, N07 and N08. Both runs answered 24 of 24 answerable questions correctly. Correct abstentions rose from 5 of 8 to 8 of 8.">
   </picture></a>
 </p>
 
 In [this LangSmith comparison](https://github.com/ichliebewxy/Agent_Console/pull/40), the baseline and final version both scored **24/24** on the answerable questions. The other eight had no answer in the documents. Three times, the baseline admitted it didn’t know and then guessed anyway. With evidence checks and targeted retrieval, correct abstentions went from **5/8 to 8/8**.
 
-## <img src="./assets/hardware.svg" width="29" height="29" align="absmiddle" alt=""> Hardware development tools
+## Hardware development tools
 
 ### [VibeHard](https://ldcx.tech/vibehard)
 
@@ -75,12 +64,12 @@ I brought [USB flashing for ESP32-S3, Huangshan and Nordic boards](https://githu
 
 With [compatible provisioning firmware](https://github.com/wangyuxun6699/vibeborad_ts/pull/4), the browser asks the board to scan for nearby Wi-Fi networks over USB. The interface enables flashing once the board has authenticated and obtained an IP address via DHCP. I tested a wrong password, a successful flash and reconnection after reboot in Edge on Windows with a physical ESP32-S3. I later added [Bluetooth provisioning after the first flash and targeted OTA updates](https://github.com/wangyuxun6699/vibeborad_ts/pull/5).
 
-## <img src="./assets/merge.svg" width="29" height="29" align="absmiddle" alt=""> Open source contributions
+## Open source contributions
 
 <p align="center">
   <a href="https://github.com/wangyuxun6699/wangyuxun6699/blob/main/CONTRIBUTIONS.md"><picture>
-    <source media="(max-width: 600px)" srcset="./assets/merges-compact.svg">
-    <img src="./assets/merges.svg" width="100%" alt="48 merged PRs across 8 public repositories, including 41 upstream. Monthly totals from June to 15 December 2026 were 2, 8, 1, 26, 0, 1, 10.">
+    <source media="(max-width: 620px)" srcset="./assets/monthly-compact-en.svg">
+    <img src="./assets/monthly-en.svg" width="100%" alt="48 merged PRs across 8 public repositories, including 41 upstream. Monthly totals from June to 15 December 2026 were 2, 8, 1, 26, 0, 1, 10.">
   </picture></a>
 </p>
 
@@ -92,7 +81,7 @@ As of December 15, 2026, **48 of my pull requests** had merged across eight publ
 
 [Browse all 48 pull requests by project](https://github.com/wangyuxun6699/wangyuxun6699/blob/main/CONTRIBUTIONS.md) · [Live results on GitHub](https://github.com/search?q=author%3Awangyuxun6699+is%3Apr+is%3Amerged+is%3Apublic&type=pullrequests)
 
-## <img src="./assets/writing.svg" width="29" height="29" align="absmiddle" alt=""> C++ and writing
+## C++ and writing
 
 I got into C++ through competitive programming. I still remember using BFS in C++ to find the largest connected component in a huge grid. Later, my scratch paper filled up with sketches of the four AVL rotations. I had to work out where each pointer was going before I could change the code.
 

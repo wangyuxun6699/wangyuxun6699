@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44">
-<defs><filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.3"/></filter>
-<linearGradient id="g" x2="0.65" y2="1"><stop stop-color="#fff"/><stop offset=".52" stop-color="#8c9bff"/><stop offset="1" stop-color="#9380ff"/></linearGradient>
-<g id="symbol" fill="none" stroke="url(#g)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"><path d="M22 13c-3.3-4-9-4-15-2v21c5-2 11-2 15 2 4-4 10-4 15-2V11c-6-2-12-2-15 2V34"/><path d="M12 17q3-1 5 .4m-5 5q3-1 5 .4"/></g></defs>
-<rect x="1" y="1" width="42" height="42" rx="11" fill="#111335" stroke="#8c9bff" stroke-width="1.4"/>
-<use href="#symbol" filter="url(#b)"/><use href="#symbol"/>
-</svg>

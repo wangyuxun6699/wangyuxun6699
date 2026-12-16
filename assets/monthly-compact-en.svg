@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="480" height="416" viewBox="0 0 480 416" role="img" aria-labelledby="title description">
+<title id="title">Merged pull requests</title>
+<desc id="description">48 merged PRs, 41 upstream, 8 public repositories. Monthly counts, June to 15 December 2026: 2, 8, 1, 26, 0, 1, 10.</desc>
+<style>text{font-variant-numeric:tabular-nums}</style>
+<defs>
+</defs>
+<rect x="0.75" y="0.75" width="478.5" height="414.5" rx="16" fill="#f7f5ed" stroke="#d6d9ce" stroke-width="1.5"/>
+<text x="28" y="80" font-family="Baskerville,'Baskerville Old Face',Georgia,'Times New Roman',serif" font-size="64" font-weight="400" fill="#171b18" text-anchor="start">48</text>
+<text x="116" y="76" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="32" font-weight="500" fill="#171b18" text-anchor="start">Merged PRs</text>
+<text x="28" y="124" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" font-weight="400" fill="#454d47" text-anchor="start">41 upstream · 8 public repos</text>
+<path d="M28 152H452" fill="none" stroke="#c8cec3" stroke-width="1.6"/><path d="M28 264.61538461538464H452" fill="none" stroke="#d6dbd0" stroke-width="1.3" stroke-dasharray="3 6"/><path d="M28 229.23076923076923H452" fill="none" stroke="#d6dbd0" stroke-width="1.3" stroke-dasharray="3 6"/><path d="M28 300H452" fill="none" stroke="#c8cec3" stroke-width="1.6"/><g id="month6"><title>June · 2</title><rect x="34" y="292.92" width="28" height="7.08" fill="#aebfb1"/><text x="48" y="282.92" font-family="'SFMono-Regular',Consolas,'Liberation Mono','DejaVu Sans Mono',monospace" font-size="26" font-weight="500" fill="#171b18" text-anchor="middle">2</text>
+<text x="48" y="336" font-family="'SFMono-Regular',Consolas,'Liberation Mono','DejaVu Sans Mono',monospace" font-size="24" font-weight="400" fill="#454d47" text-anchor="middle">Jun</text>
+</g>
+<g id="month7"><title>July · 8</title><rect x="98" y="271.69" width="28" height="28.31" fill="#aebfb1"/><text x="112" y="261.69" font-family="'SFMono-Regular',Consolas,'Liberation Mono','DejaVu Sans Mono',monospace" font-size="26" font-weight="500" fill="#171b18" text-anchor="middle">8</text>
+<text x="112" y="336" font-family="'SFMono-Regular',Consolas,'Liberation Mono','DejaVu Sans Mono',monospace" font-size="24" font-weight="400" fill="#454d47" text-anchor="middle">Jul</text>
+</g>
+<g id="month8"><title>August · 1</title><rect x="162" y="296.46" width="28" height="3.54" fill="#aebfb1"/><text x="176" y="286.46" font-family="'SFMono-Regular',Consolas,'Liberation Mono','DejaVu Sans Mono',monospace" font-size="26" font-weight="500" fill="#171b18" text-anchor="middle">1</text>
+<text x="176" y="336" font-family="'SFMono-Regular',Consolas,'Liberation Mono','DejaVu Sans Mono',monospace" font-size="24" font-weight="400" fill="#454d47" text-anchor="middle">Aug</text>
+</g>
+<g id="month9"><title>September · 26</title><rect x="226" y="208" width="28" height="92" fill="#114e3c"/><text x="240" y="198" font-family="'SFMono-Regular',Consolas,'Liberation Mono','DejaVu Sans Mono',monospace" font-size="26" font-weight="500" fill="#114e3c" text-anchor="middle">26</text>
+<text x="240" y="336" font-family="'SFMono-Regular',Consolas,'Liberation Mono','DejaVu Sans Mono',monospace" font-size="24" font-weight="400" fill="#454d47" text-anchor="middle">Sep</text>
+</g>
+<g id="month10"><title>October · 0</title><text x="304" y="290" font-family="'SFMono-Regular',Consolas,'Liberation Mono','DejaVu Sans Mono',monospace" font-size="26" font-weight="500" fill="#171b18" text-anchor="middle">0</text>
+<text x="304" y="336" font-family="'SFMono-Regular',Consolas,'Liberation Mono','DejaVu Sans Mono',monospace" font-size="24" font-weight="400" fill="#454d47" text-anchor="middle">Oct</text>
+</g>
+<g id="month11"><title>November · 1</title><rect x="354" y="296.46" width="28" height="3.54" fill="#aebfb1"/><text x="368" y="286.46" font-family="'SFMono-Regular',Consolas,'Liberation Mono','DejaVu Sans Mono',monospace" font-size="26" font-weight="500" fill="#171b18" text-anchor="middle">1</text>
+<text x="368" y="336" font-family="'SFMono-Regular',Consolas,'Liberation Mono','DejaVu Sans Mono',monospace" font-size="24" font-weight="400" fill="#454d47" text-anchor="middle">Nov</text>
+</g>
+<g id="month12"><title>December · 10</title><rect x="418" y="264.62" width="28" height="35.38" fill="#aebfb1"/><text x="432" y="254.62" font-family="'SFMono-Regular',Consolas,'Liberation Mono','DejaVu Sans Mono',monospace" font-size="26" font-weight="500" fill="#171b18" text-anchor="middle">10</text>
+<text x="432" y="336" font-family="'SFMono-Regular',Consolas,'Liberation Mono','DejaVu Sans Mono',monospace" font-size="24" font-weight="400" fill="#454d47" text-anchor="middle">Dec</text>
+</g>
+<text x="240" y="388" font-family="'SFMono-Regular',Consolas,'Liberation Mono','DejaVu Sans Mono',monospace" font-size="24" font-weight="400" fill="#5b655e" text-anchor="middle">Jun – 15 Dec 2026</text>
+</svg>

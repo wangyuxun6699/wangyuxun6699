@@ -1,29 +1,18 @@
-<p align="center">
-  <picture>
-    <source media="(max-width: 600px)" srcset="./assets/header-compact.svg">
-    <img src="./assets/header.svg" width="100%" alt="YuXun Wang · AI Agents × Hardware · Keep coding, keep thinking.">
-  </picture>
+<p>
+  <a href="#user-content-vibehard"><picture>
+    <source media="(max-width: 620px)" srcset="./assets/module-compact.svg">
+    <img src="./assets/module.svg" width="100%" alt="王宇讯 · 编程智能体与硬件开发工具。点击观看 VibeHard 的 72 × 48 mm 双摄核心板演示。 Python · C++ · TypeScript · LangChain · LangGraph · FastAPI · Vue.js · Docker">
+  </picture></a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/wangyuxun6699/wangyuxun6699/blob/main/README.en.md"><picture><source media="(max-width: 460px)" srcset="./assets/english-compact.svg"><img src="./assets/english.svg" alt="English"></picture></a>
-  <a href="https://github.com/wangyuxun6699/wangyuxun6699/blob/main/CONTRIBUTIONS.md"><picture><source media="(max-width: 460px)" srcset="./assets/prs-compact.svg"><img src="./assets/prs.svg" alt="合并记录"></picture></a>
-  <a href="https://blog.csdn.net/kisbad"><picture><source media="(max-width: 460px)" srcset="./assets/blog-compact.svg"><img src="./assets/blog.svg" alt="CSDN"></picture></a>
-</p>
+[English](https://github.com/wangyuxun6699/wangyuxun6699/blob/main/README.en.md) &nbsp;·&nbsp; [合并记录](https://github.com/wangyuxun6699/wangyuxun6699/blob/main/CONTRIBUTIONS.md) &nbsp;·&nbsp; [CSDN](https://blog.csdn.net/kisbad)
 
 我是王宇讯，做**编程智能体**和**硬件设计工具**。我熟悉 **LangChain 和 LangGraph**，用 Python 写 Agent 运行时。
 
 [Agent Console](https://github.com/ichliebewxy/Agent_Console) 已合并我提交的 [35 个 PR](https://github.com/ichliebewxy/Agent_Console/pulls?q=is%3Apr+author%3Awangyuxun6699+is%3Amerged)，涉及工作流恢复、知识库检索和会话管理。<br>
 在[这段 50 秒的演示](#user-content-vibehard)里，我用独立开发的 VibeHard 设计了一块双摄核心板，从器件选型一直做到六层 PCB 布线。
 
-<p align="center">
-  <picture>
-    <source media="(max-width: 600px)" srcset="./assets/technologies-compact.svg">
-    <img src="./assets/technologies.svg" width="100%" alt="Python · LangChain · LangGraph · FastAPI · Vue.js · TypeScript · C++ · Docker">
-  </picture>
-</p>
-
-## <img src="./assets/agents.svg" width="29" height="29" align="absmiddle" alt=""> 编程智能体
+## 编程智能体
 
 ### [Coding Agent Harness](https://github.com/wangyuxun6699/learn_claude_code_langchain) · 从一次工具调用到任务恢复
 
@@ -51,14 +40,14 @@
 
 <p align="center">
   <a href="https://github.com/ichliebewxy/Agent_Console/pull/40"><picture>
-    <source media="(max-width: 600px)" srcset="./assets/rag-compact.svg">
-    <img src="./assets/rag.svg" width="100%" alt="LangSmith 的 32 题对照实验。两组都答对了 24 道可答题，8 道无答案题中正确拒答从 5 道提升到 8 道。">
+    <source media="(max-width: 620px)" srcset="./assets/retrieval-compact.svg">
+    <img src="./assets/retrieval.svg" width="100%" alt="LangSmith 的 32 题对照实验。基线误答了 N01、N07、N08。两组均答对 24 道可答题，8 道无答案题中正确拒答从 5 道提高到 8 道。">
   </picture></a>
 </p>
 
 在[这组 LangSmith 对照实验](https://github.com/ichliebewxy/Agent_Console/pull/40)里，基线和最终版本都答对了 **24/24** 道可答题。剩下 8 道题，文档里压根没有答案。基线模型有三次先说不知道，接着又猜了一个答案。加上证据核验和按需补检后，正确拒答从 **5/8 提高到 8/8**。
 
-## <img src="./assets/hardware.svg" width="29" height="29" align="absmiddle" alt=""> 硬件开发工具
+## 硬件开发工具
 
 ### [VibeHard](https://ldcx.tech/vibehard)
 
@@ -74,12 +63,12 @@ https://github.com/user-attachments/assets/13885e61-ffdd-4156-a32a-5bc788998030
 
 给开发板[预装兼容的配网固件](https://github.com/wangyuxun6699/vibeborad_ts/pull/4)后，网页就能通过 USB 让板子扫描附近网络。等密码验证通过，板子通过 DHCP 拿到 IP 地址，烧录按钮才会亮起来。我用 Windows 上的 Edge 浏览器接了一块 ESP32-S3，实测了输错密码时的拦截、烧录和重启后联网，后来又接入了[首次烧录后的蓝牙配网和定向 OTA 更新](https://github.com/wangyuxun6699/vibeborad_ts/pull/5)。
 
-## <img src="./assets/merge.svg" width="29" height="29" align="absmiddle" alt=""> 我提交的开源改动
+## 我提交的开源改动
 
 <p align="center">
   <a href="https://github.com/wangyuxun6699/wangyuxun6699/blob/main/CONTRIBUTIONS.md"><picture>
-    <source media="(max-width: 600px)" srcset="./assets/merges-compact.svg">
-    <img src="./assets/merges.svg" width="100%" alt="8 个公开仓库合并了我提交的 48 个 PR，其中 41 个合入上游。2026 年 6 月至 12 月 15 日每月分别合并 2、8、1、26、0、1、10 个。">
+    <source media="(max-width: 620px)" srcset="./assets/monthly-compact.svg">
+    <img src="./assets/monthly.svg" width="100%" alt="8 个公开仓库合并了我提交的 48 个 PR，其中 41 个合入上游。2026 年 6 月至 12 月 15 日每月分别合并 2、8、1、26、0、1、10 个。">
   </picture></a>
 </p>
 
@@ -91,7 +80,7 @@ https://github.com/user-attachments/assets/13885e61-ffdd-4156-a32a-5bc788998030
 
 [按项目查看全部 48 个 PR](https://github.com/wangyuxun6699/wangyuxun6699/blob/main/CONTRIBUTIONS.md) · [查看 GitHub 最新合并记录](https://github.com/search?q=author%3Awangyuxun6699+is%3Apr+is%3Amerged+is%3Apublic&type=pullrequests)
 
-## <img src="./assets/writing.svg" width="29" height="29" align="absmiddle" alt=""> 从 C++ 到技术写作
+## 从 C++ 到技术写作
 
 我写 C++ 是从算法竞赛开始的。印象最深的是一次用 BFS 在大矩阵里找最大连通块。后来写 AVL 树，我在纸上反复画 LL、LR、RR、RL 四种旋转，想弄清楚每次旋转后，哪根指针该指向哪里。
 
