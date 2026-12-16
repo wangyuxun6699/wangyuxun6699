@@ -5,13 +5,31 @@
   </picture></a>
 </p>
 
-[English](https://github.com/wangyuxun6699/wangyuxun6699/blob/main/README.en.md) · [检索评测](#user-content-知识库检索与评测) · [精选 PR](#user-content-代表性开源贡献) · [合并记录](https://github.com/wangyuxun6699/wangyuxun6699/blob/main/CONTRIBUTIONS.md) · [CSDN](https://blog.csdn.net/kisbad)
+[English](https://github.com/wangyuxun6699/wangyuxun6699/blob/main/README.en.md) · [华工激光](#user-content-华工激光) · [精选 PR](#user-content-代表性开源贡献) · [合并记录](https://github.com/wangyuxun6699/wangyuxun6699/blob/main/CONTRIBUTIONS.md) · [CSDN](https://blog.csdn.net/kisbad)
 
 我是王宇讯，做**编程智能体、检索系统和硬件设计工具**。我熟悉 **LangChain 和 LangGraph**，用 Python 把模型接到知识库和 MCP 工具上，让多步任务能在中断后从检查点继续。
 
-优化企业知识库检索时，我把重排耗时从 **12.6 秒降到 2.8 秒**。在 [Agent Console](https://github.com/ichliebewxy/Agent_Console) 里，我主要解决工具超时、工作流恢复和检索证据不全的问题。
+在华工激光做[知识库检索与评测](#user-content-知识库检索与评测)时，我把重排耗时从 **12.6 秒降到 2.8 秒**。在 [Agent Console](https://github.com/ichliebewxy/Agent_Console) 里，我主要解决工具超时、工作流恢复和检索证据不全的问题。
 
 我也独立开发了 [VibeHard](#user-content-vibehard)。这段 **50 秒的演示**里，我用它设计了一块双摄核心板，从器件选型一直做到六层 PCB 布线。
+
+## 华工激光
+
+**AI 应用工程师（实习）** · 2026 年 4 月至 9 月
+
+### 知识库检索与评测
+
+我清洗了 8,600 多份 Confluence 页面、Word 文档和 Markdown 文件，参与了从 Chroma 到 Milvus 的迁移。检索时，排在前面的结果有时全是摘要。模型知道该看哪份文档，却看不到具体的操作步骤。我改用文档 ID 找回对应的正文片段，再交给重排模型筛选。
+
+我整理了 **300 道业务问题**做评测。引入 `bge-reranker-v2-m3` 后，文档切片的 **Recall@5 从 94% 提高到 99.3%**。接着我把每次送去重排的候选片段从 50 个减到 20 个。重排耗时从 **12.6 秒降至 2.8 秒**，召回率仍在 **98% 以上**。
+
+上线后，我把每次查询召回的片段、耗时和用户反馈记在一起。有人反馈答案不对时，可以沿着记录查到原文在哪一步被漏掉了。我也参与了服务的 Kubernetes 部署，用 Prometheus 和 Grafana 监控运行状态。
+
+### 市场数据自助查询
+
+市场同事复盘一场活动，想比较不同渠道的效果，往往得找其他团队反复取数。我梳理了营销活动和渠道效果的指标口径，用开源的 [SQLBot](https://github.com/dataease/SQLBot) 搭建了自助查询入口。现在，市场同事可以直接用自然语言提问，查看结果和图表。
+
+我也把资料整理、选题和公众号初稿撰写做成了市场部可以复用的 Skills。另外，我为工艺部门开发了一个接入 RAGFlow 的 Agent，辅助工程师选择工艺参数。
 
 ## 编程智能体
 
@@ -34,16 +52,6 @@
 复制文件时程序崩溃，用户可能只拿到半个工作区。我把[工作区提交](https://github.com/ichliebewxy/Agent_Console/pull/16)改成先在独立目录准备完整版本，再原子切换版本指针。即使复制中断，用户也能打开完整的上一版。
 
 我还接入了 [LangChain 会话检查点](https://github.com/ichliebewxy/Agent_Console/pull/42)，让本轮权限和召回的记忆只在调用模型时生效。重做 [Vue 工作台](https://github.com/ichliebewxy/Agent_Console/pull/41)时，我把目录、权限和验收条件放到输入框旁边。手机上点开任务详情，就能看到刚才调用过哪些工具。
-
-## 知识库检索与评测
-
-### 企业知识库 · 从摘要找回正文
-
-我清洗了 8,600 多份 Confluence 页面、Word 文档和 Markdown 文件，参与了从 Chroma 到 Milvus 的迁移。检索时，排在前面的结果有时全是摘要。模型知道该看哪份文档，却看不到具体的操作步骤。我改用文档 ID 找回对应的正文片段，再交给重排模型筛选。
-
-我整理了 **300 道业务问题**做评测。引入 `bge-reranker-v2-m3` 后，文档切片的 **Recall@5 从 94% 提高到 99.3%**。接着我把每次送去重排的候选片段从 50 个减到 20 个。重排耗时从 **12.6 秒降至 2.8 秒**，召回率仍在 **98% 以上**。
-
-上线后，我把每次查询召回的片段、耗时和用户反馈记在一起。有人反馈答案不对时，可以沿着记录查到原文在哪一步被漏掉了。我也参与了服务的 Kubernetes 部署，用 Prometheus 和 Grafana 监控运行状态。
 
 ### Agent Console · 检索命中了，证据够用吗？
 

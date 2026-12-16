@@ -5,13 +5,31 @@
   </picture></a>
 </p>
 
-[中文](https://github.com/wangyuxun6699) · [Retrieval](#retrieval-and-evaluation) · [Selected PRs](#selected-merged-pull-requests) · [Merged PRs](https://github.com/wangyuxun6699/wangyuxun6699/blob/main/CONTRIBUTIONS.md) · [CSDN](https://blog.csdn.net/kisbad)
+[中文](https://github.com/wangyuxun6699) · [HGLaser](#hglaser) · [Selected PRs](#selected-merged-pull-requests) · [Merged PRs](https://github.com/wangyuxun6699/wangyuxun6699/blob/main/CONTRIBUTIONS.md) · [CSDN](https://blog.csdn.net/kisbad)
 
 I’m YuXun Wang. I build **coding agents, retrieval systems and hardware design tools**. I use Python and **LangChain** to connect models to knowledge bases and MCP tools. With **LangGraph**, I build multi-step workflows that can resume from a checkpoint.
 
-I cut reranking time from **12.6 to 2.8 seconds** on an enterprise knowledge base. In [Agent Console](https://github.com/ichliebewxy/Agent_Console), I work on tool timeouts, workflow recovery and missing evidence in search results.
+At HGLaser, I cut reranking time from **12.6 to 2.8 seconds** while [improving search](#retrieval-and-evaluation) for an enterprise knowledge base. In [Agent Console](https://github.com/ichliebewxy/Agent_Console), I work on tool timeouts, workflow recovery and missing evidence in search results.
 
 I also built [VibeHard](#vibehard) independently. The **50-second demo** follows a dual-camera board from component selection to six-layer PCB routing.
+
+## HGLaser
+
+**AI Application Engineering Intern** · April to September 2026
+
+### Retrieval and evaluation
+
+I cleaned more than 8,600 technical documents from Confluence, Word and Markdown and helped migrate the index from Chroma to Milvus. Sometimes every top result was a summary. The model knew which document mattered but couldn’t see the instructions inside it. I used document IDs to fetch the corresponding passages from the full text and sent those passages to the reranker.
+
+I assembled an evaluation set of **300 business questions**. Adding `bge-reranker-v2-m3` raised **passage Recall@5 from 94% to 99.3%**. I then reduced the number of candidates per query from 50 to 20. **Reranking time fell from 12.6 to 2.8 seconds**, with recall still **at or above 98%**.
+
+In production, I logged the retrieved passages, stage timings and user feedback together. When someone flagged a bad answer, I could trace where the relevant passage dropped out. I also helped deploy the service on Kubernetes and monitored it with Prometheus and Grafana.
+
+### Self-service analytics for marketing
+
+Which channels worked best for a campaign? Answering that used to take several rounds of requests between teams. I documented how campaign and channel metrics were calculated and integrated the open-source [SQLBot](https://github.com/dataease/SQLBot) project. The marketing team could then ask questions in plain language and see the figures and charts directly.
+
+I also wrote agent skills for gathering source material, choosing topics and drafting WeChat articles, and built a RAGFlow agent to help process engineers select parameters.
 
 ## Coding agents
 
@@ -36,16 +54,6 @@ What if the log shows that the write started, but there’s no record of how it 
 A crash during a file copy could leave a half-written workspace. I changed [how workspaces are published](https://github.com/ichliebewxy/Agent_Console/pull/16) so each version is built in a separate directory and activated in one atomic step. If the copy fails, the previous version stays intact.
 
 I also added [LangChain session checkpoints](https://github.com/ichliebewxy/Agent_Console/pull/42) and kept temporary permissions and recalled memories out of the saved conversation. For the [Vue redesign](https://github.com/ichliebewxy/Agent_Console/pull/41), I moved the folder, permissions and acceptance criteria next to the prompt. On a phone, you can open a drawer to see which tools ran.
-
-## Retrieval and evaluation
-
-### Enterprise search · Getting past the summaries
-
-I cleaned more than 8,600 technical documents from Confluence, Word and Markdown and helped migrate the index from Chroma to Milvus. Sometimes every top result was a summary. The model knew which document mattered but couldn’t see the instructions inside it. I used document IDs to fetch the corresponding passages from the full text and sent those passages to the reranker.
-
-I assembled an evaluation set of **300 business questions**. Adding `bge-reranker-v2-m3` raised **passage Recall@5 from 94% to 99.3%**. I then reduced the number of candidates per query from 50 to 20. **Reranking time fell from 12.6 to 2.8 seconds**, with recall still **at or above 98%**.
-
-In production, I logged the retrieved passages, stage timings and user feedback together. When someone flagged a bad answer, I could trace where the relevant passage dropped out. I also helped deploy the service on Kubernetes and monitored it with Prometheus and Grafana.
 
 ### Agent Console · When a retrieval hit misses half the answer
 
