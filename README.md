@@ -92,23 +92,23 @@ https://github.com/user-attachments/assets/13885e61-ffdd-4156-a32a-5bc788998030
 
 ## 代表性开源贡献
 
-**替换知识库文档时，旧版仍可检索** · [Agent Console #11](https://github.com/ichliebewxy/Agent_Console/pull/11)
+**替换知识库文档时，旧版仍可检索**　[Agent&nbsp;Console&nbsp;#11](https://github.com/ichliebewxy/Agent_Console/pull/11)
 
 上传同名文档时，如果向量只写了一半，旧文档还能搜到吗？我给每次上传分配独立的版本号，等原文件、Milvus 向量和父文本块全部写完，才更新 SQLite 里的版本指针。我在生成向量、写入向量、保存父块和提交事务时分别模拟故障，确认失败后旧版仍可检索，重试成功后只会命中新版。
 
-**避免并发请求覆盖聊天记录** · [Agent Console #12](https://github.com/ichliebewxy/Agent_Console/pull/12)
+**避免并发请求覆盖聊天记录**　[Agent&nbsp;Console&nbsp;#12](https://github.com/ichliebewxy/Agent_Console/pull/12)
 
 连发两个问题时，两次请求可能读到同一份聊天记录，后一轮写入时就会覆盖前一轮。我让每次请求在读取历史前先拿到会话锁，存完回复再释放。不同会话仍能并行。我给普通和流式接口都加了并发测试，确认两问两答按顺序完整保存。
 
-**适配 DeepSeek 和 MiniMax 的结构化输出** · [TradingAgents-astock #83](https://github.com/simonlin1212/TradingAgents-astock/pull/83)
+**适配 DeepSeek 和 MiniMax 的结构化输出**　[TradingAgents-astock&nbsp;#83](https://github.com/simonlin1212/TradingAgents-astock/pull/83)
 
 用真实 API 对照测试时，我发现 DeepSeek V4 和 Reasoner 接受工具定义，却会拒绝 LangChain 用来强制指定工具的 `tool_choice`。我给模型加了能力表，让这两类模型保留输出字段约束，省去强制调用参数。MiniMax M2 系列则保留 `tool_choice`，并启用 `reasoning_split` 分离推理过程和最终报告。
 
-**让 Windows 用户能跨盘选择工作区** · [OpenBMB / PilotDeck #357](https://github.com/OpenBMB/PilotDeck/pull/357)
+**让 Windows 用户能跨盘选择工作区**　[OpenBMB&nbsp;/&nbsp;PilotDeck&nbsp;#357](https://github.com/OpenBMB/PilotDeck/pull/357)
 
 项目放在 D 盘，选择器却只能从 C 盘的用户目录往下找。我给文件浏览接口加了盘符列表，在任意盘的根目录点“上一级”就能换盘。直接输入 `D:` 时，选择器会自动补上反斜杠，列出 D 盘下的文件夹。
 
-**修复 Windows 上的浏览器自动化启动故障** · [MigoXLab / webqa-agent #145](https://github.com/MigoXLab/webqa-agent/pull/145)
+**修复 Windows 上的浏览器自动化启动故障**　[MigoXLab&nbsp;/&nbsp;webqa-agent&nbsp;#145](https://github.com/MigoXLab/webqa-agent/pull/145)
 
 Windows 没有 `SIGHUP`，Flash 引擎注册信号时就会退出。修好后，我又发现它启动不了 `chrome-devtools-mcp`。我让引擎只处理系统支持的信号，并在创建子进程前用 `shutil.which()` 定位 `.cmd` 启动脚本，还补了 5 个测试，覆盖信号注册与恢复、命令缺失和指定绝对路径等情况。
 

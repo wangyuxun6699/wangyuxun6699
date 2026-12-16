@@ -94,23 +94,23 @@ I used QGIS and OpenStreetMap to prepare aerial views and their descriptions, tr
 
 ## Selected merged pull requests
 
-**Keeping documents searchable during replacement** · [Agent Console #11](https://github.com/ichliebewxy/Agent_Console/pull/11)
+**Keeping documents searchable during replacement**　[Agent&nbsp;Console&nbsp;#11](https://github.com/ichliebewxy/Agent_Console/pull/11)
 
 If an upload failed halfway through replacing a document, the old copy could disappear from search. I staged the file, its Milvus vectors and its parent chunks under a new version, then switched the active version in SQLite once all three were ready. I injected failures during embedding, vector insertion, parent chunk storage and commit. The old version stayed searchable after each failure. After a successful retry, only the new version appeared in results.
 
-**Preventing lost messages in concurrent chats** · [Agent Console #12](https://github.com/ichliebewxy/Agent_Console/pull/12)
+**Preventing lost messages in concurrent chats**　[Agent&nbsp;Console&nbsp;#12](https://github.com/ichliebewxy/Agent_Console/pull/12)
 
 Two requests in the same conversation could read the same history and overwrite each other’s replies. I made each turn acquire a session lock before reading history and hold it until the reply was saved. Other sessions can still run in parallel. I added tests that submit two questions at once and check the order of all four messages for both streamed and regular responses.
 
-**Adapting structured output to DeepSeek and MiniMax** · [TradingAgents-astock #83](https://github.com/simonlin1212/TradingAgents-astock/pull/83)
+**Adapting structured output to DeepSeek and MiniMax**　[TradingAgents-astock&nbsp;#83](https://github.com/simonlin1212/TradingAgents-astock/pull/83)
 
 I compared how the live APIs handled structured output requests from LangChain. DeepSeek V4 and Reasoner accept a tool schema but reject the forced `tool_choice` that LangChain sends by default. I added a model capability table so the client could keep the schema and omit that parameter for those models. For MiniMax M2 models, I kept `tool_choice` and enabled `reasoning_split` to separate reasoning from the final report. The regression tests check the parameters sent to the model.
 
-**Switching drives in the Windows workspace picker** · [OpenBMB / PilotDeck #357](https://github.com/OpenBMB/PilotDeck/pull/357)
+**Switching drives in the Windows workspace picker**　[OpenBMB&nbsp;/&nbsp;PilotDeck&nbsp;#357](https://github.com/OpenBMB/PilotDeck/pull/357)
 
 The picker opened in the user’s home directory on C with no way to reach a project on D. I added a drive list to the file browser API and made the Up button at a drive root return to that list. When a user types `D:`, the picker adds the missing backslash and suggests folders at the root of that drive.
 
-**Getting browser automation to start on Windows** · [MigoXLab / webqa-agent #145](https://github.com/MigoXLab/webqa-agent/pull/145)
+**Getting browser automation to start on Windows**　[MigoXLab&nbsp;/&nbsp;webqa-agent&nbsp;#145](https://github.com/MigoXLab/webqa-agent/pull/145)
 
 The Flash engine first failed because Windows lacks `SIGHUP`. Once past that, it couldn’t launch `chrome-devtools-mcp`. I limited signal registration and restoration to supported signals and used `shutil.which()` to locate the actual `.cmd` launcher before spawning the subprocess. I added five tests covering signal handling, missing commands and explicit executable paths.
 
