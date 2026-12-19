@@ -1,121 +1,208 @@
+<h1 align="center">王宇讯 · AI Agent Engineer</h1>
+<p align="center"><strong>Coding&nbsp;Agent · Agent&nbsp;Runtime · Agent&nbsp;Evaluation</strong></p>
+
 <p>
-  <a href="#user-content-vibehard"><picture>
-    <source media="(max-width: 620px)" srcset="./assets/vibehard-layers-compact.svg">
-    <img src="./assets/vibehard-layers.svg" width="100%" alt="王宇讯 · 编程智能体与硬件开发工具。VibeHard 的 72 × 48 mm 双摄核心板逐层展开后合拢。点击观看完整演示。 Python · C++ · TypeScript · LangChain · LangGraph · FastAPI · Vue.js · Docker">
-  </picture></a>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/agent-banner-still.png">
+  <img src="./assets/agent-banner.svg" width="100%" alt="编程智能体在电脑前眨眼、交替敲键，终端依次显示 agent() 和 eval()，两侧金色电路流动发光">
+</picture>
 </p>
 
-[English](https://github.com/wangyuxun6699/wangyuxun6699/blob/main/README.en.md) · [华工激光](#user-content-华工激光) · [精选 PR](#user-content-代表性开源贡献) · [合并记录](https://github.com/wangyuxun6699/wangyuxun6699/blob/main/CONTRIBUTIONS.md) · [CSDN](https://blog.csdn.net/kisbad)
+<p align="center">
+  <a href="https://github.com/wangyuxun6699/wangyuxun6699/blob/main/README.en.md"><strong>English</strong></a> · <a href="#user-content-agent-console">Console</a> · <a href="#user-content-coding-agent-harness">Harness</a> · <a href="#user-content-华工激光">实习</a> · <a href="#user-content-精选开源贡献">开源</a> · <a href="#user-content-vibehard">硬件</a> · <a href="https://blog.csdn.net/kisbad">CSDN</a>
+</p>
 
-我是王宇讯，做**编程智能体、检索系统和硬件设计工具**。我熟悉 **LangChain 和 LangGraph**，用 Python 把模型接到知识库和 MCP 工具上，让多步任务能在中断后从检查点继续。
+**写入成功，回传超时。Agent 该重试吗？**<br>
+我在找 AI Agent 工程师岗位。我用 Python、LangChain 和 LangGraph 开发编程智能体，研究怎样恢复失败的任务、验证交付结果。
 
-在华工激光做[知识库检索与评测](#user-content-知识库检索与评测)时，我把重排耗时从 **12.6 秒降到 2.8 秒**。在 [Agent Console](https://github.com/ichliebewxy/Agent_Console) 里，我主要解决工具超时、工作流恢复和检索证据不全的问题。
+- [超时重试](https://github.com/ichliebewxy/Agent_Console/blob/main/docs/agent-review/probe_retry.py)　重试时插入一次读取，**两次尝试只触发一次模拟写入**。
+- [执行策略](https://github.com/ichliebewxy/Agent_Console/blob/main/evals/live_results.json)　24 个合成短任务，直接执行正确交付 **22 个**，规划工作流 **20 个**。
+- [华工激光](#user-content-华工激光)　候选片段从 50 减到 20，**重排耗时从 12.6 秒降到 2.8 秒**，Recall@5 仍在 98% 以上。
 
-我也独立开发了 [VibeHard](#user-content-vibehard)。这段 **50 秒的演示**里，我用它设计了一块双摄核心板，从器件选型一直做到六层 PCB 布线。
+## [Agent Console](https://github.com/ichliebewxy/Agent_Console)
+
+我在上游仓库实现了[工具回执、工作流恢复和交付验收](https://github.com/ichliebewxy/Agent_Console/pull/37)，也参与了会话记忆和检索评测。
+
+### 重试时，怎样认出同一次写入？
+
+我让工具先写入并保存成功回执，再模拟超时。第二次尝试多读了一次文件，写操作从第一位变成了第二位。按调用顺序查，原来的回执就对不上了。
+
+我用运行编号、步骤、工具名和规范化参数摘要识别动作，再数**这个动作在本次尝试中出现了几次**。读操作每次都执行，写操作匹配到成功回执就返回旧结果。同一轮有意连写两次，第二次仍会执行。
+
+> **只有开始记录时，先停下来。** 我让工作流等人核对外部状态，确认未写入后才能从当前检查点重试。换了参数、另起运行或下游不支持幂等键，仍有重复写入的风险。
+
+[回执匹配](https://github.com/ichliebewxy/Agent_Console/blob/b86f5a55515883df8f500826cf6790ec41d8c600/backend/tool_instrumentation.py#L88-L181) · [回归测试](https://github.com/ichliebewxy/Agent_Console/blob/main/backend/tests/test_tool_replay.py) · [离线复现](https://github.com/ichliebewxy/Agent_Console/blob/main/docs/agent-review/probe_retry.py) · [运行说明](https://github.com/ichliebewxy/Agent_Console/blob/main/evals/README.md#先看一条失败的任务)
+
+### 短任务值得先规划吗？
+
+我用同一个 `deepseek-flash` 模型，给两条路径各跑一遍相同的 24 个合成任务。模型报告完成后，我另行下载文件，按内容判分。
+
+<p>
+<a href="https://github.com/ichliebewxy/Agent_Console/blob/main/evals/live_results.json"><picture>
+  <source media="(max-width: 700px)" srcset="./assets/routes-compact.svg">
+  <img src="./assets/routes.svg" width="100%" alt="直接执行与规划工作流对比。正确交付 22/24 和 20/24，/chat 延迟 P50 为 1.51 秒和 10.70 秒，实际模型请求 48 次和 170 次。">
+</picture></a>
+</p>
+
+工作流增加了规划和反思环节，在这组短任务上更慢，还多错了两题。需要跨步骤恢复的长任务得单独测。
+
+<details>
+<summary>实验口径与失败样本 · 为什么 171 次回调只发出 170 次请求？</summary>
+
+两组都只用一个文件写入工具，执行 10 个文本、7 个表格和 7 个组合任务。`/chat` 耗时含失败请求，不含下载。P50 按耗时从低到高取第 12 个值。`26-bundle` 的第 11 次回调触发了请求上限，没有发往模型。
+
+两组都在 `05-file` 和 `08-file` 上失败。工作流在 `11-table` 和 `15-table` 上交付的表格内容也有误。单次小样本无法说明线上成功率。
+
+[任务集](https://github.com/ichliebewxy/Agent_Console/blob/main/evals/agent_cases.json) · [判分代码](https://github.com/ichliebewxy/Agent_Console/blob/b86f5a55515883df8f500826cf6790ec41d8c600/evals/delivery_scoring.py#L116-L145) · [实验记录](https://github.com/ichliebewxy/Agent_Console/blob/main/evals/README.md#真实模型配对试验)
+
+</details>
+
+<details>
+<summary>文件交付前检查什么？中断后怎样恢复？</summary>
+
+- **验收。** 我按任务检查文件、表格列和测试退出码。缺文件就暂停，等用户决定如何重做。[交付演示](https://github.com/ichliebewxy/Agent_Console/blob/main/docs/agent-review/demo_delivery.py) · [验收测试](https://github.com/ichliebewxy/Agent_Console/blob/main/backend/tests/test_delivery_acceptance.py)
+- **恢复。** 从当前检查点继续，或从旧检查点分叉，保留原下载链接。我把[工作区提交](https://github.com/ichliebewxy/Agent_Console/pull/16)改为先在独立目录备齐文件，再原子切换版本指针。复制中断，上一版依然完整。[检查点测试](https://github.com/ichliebewxy/Agent_Console/blob/main/backend/tests/test_checkpoint_service.py)
+- **权限。** 开启审批后，MCP 工具须等用户确认，超时或拒绝就停止。Docker 隔离模式为每条命令复制托管工作区快照，容器里的临时写入随容器丢弃。[审批测试](https://github.com/ichliebewxy/Agent_Console/blob/main/backend/tests/test_tool_approvals.py) · [隔离验证](https://github.com/ichliebewxy/Agent_Console/blob/main/evals/ISOLATION.md)
+
+</details>
+
+<details>
+<summary>会话要记住什么？哪些信息只在本轮有效？</summary>
+
+我为普通对话接入了 [LangChain 会话检查点](https://github.com/ichliebewxy/Agent_Console/pull/42)。同一用户的同一会话能衔接普通和流式请求。本轮目录、权限、Skills 和 mem0 召回结果只在调用模型时注入。流式回复中断时，半截回答不会进入下一轮历史。[会话测试](https://github.com/ichliebewxy/Agent_Console/blob/main/backend/tests/test_chat_sessions.py) · [记忆评测](https://github.com/ichliebewxy/Agent_Console/blob/main/evals/MEMORY.md)
+
+我还在 [Vue 工作台改版](https://github.com/ichliebewxy/Agent_Console/pull/41)中把目录、权限和验收条件移到输入框旁，在手机上点开任务详情就能查工具调用。该 PR 合入了 `rag-answer-abstention` 分支。
+
+</details>
+
+<details>
+<summary>检索命中了，证据够吗？一次漏检与三次错误作答</summary>
+
+**检索实验。** 我通过 FastAPI 上传 5 份技术文档，在 Milvus 上用 32 道开发回归题比较检索策略。[LangSmith 记录](https://github.com/ichliebewxy/Agent_Console/pull/39)中，三组在 24 道可答题上的 Hit@5 都是 24/24。前五条里找齐全部证据的题数，纯向量是 **21**，混合检索是 **22**，再合并父块是 **23**。[逐题排名](https://github.com/ichliebewxy/Agent_Console/blob/main/evals/manuals/RANKS.md)
+
+剩下的 M04 既问同名文档何时切换版本，也问排障时哪个文件需要写权限。第一条结果答对了前半问。备份清单里虽有文件名，却无法证明要检查写权限。我把问题拆开补检，才找到了明确要求检查 `data/parent_chunks.json` 可写性的原文。
+
+**最终回答实验。** 在相同题集上，基线和加入引文核验、按需补检的版本都答对了 **24/24** 道可答题。自动裁判把基线的 8 道无答案题全判为正确拒答。独立 AI 复核发现，N01、N07 和 N08 先说证据不足，随后仍给出猜测。按复核口径，正确拒答从 **5/8 提高到 8/8**。
+
+<p>
+<a href="https://github.com/ichliebewxy/Agent_Console/pull/40"><picture>
+  <source media="(max-width: 620px)" srcset="./assets/retrieval-compact.svg">
+  <img src="./assets/retrieval.svg" width="100%" alt="复核后基线通过 29/32，错在 N01、N07 和 N08。加入证据核验和补检后通过 32/32。">
+</picture></a>
+</p>
+
+两次实验样本都小，没有独立留出集。[#40](https://github.com/ichliebewxy/Agent_Console/pull/40) 合入 `langsmith-rag-evaluation`，当前 `main` 未包含这套回答实验。[固定版本报告](https://github.com/ichliebewxy/Agent_Console/blob/eb8764a2d4291d573f61c6e7f138b099561addb6/evals/ANSWERS.md) · [补检逻辑](https://github.com/ichliebewxy/Agent_Console/blob/eb8764a2d4291d573f61c6e7f138b099561addb6/backend/kb_turn.py#L15-L26) · [补检测试](https://github.com/ichliebewxy/Agent_Console/blob/eb8764a2d4291d573f61c6e7f138b099561addb6/backend/tests/test_kb_followup.py) · [复核明细](https://github.com/ichliebewxy/Agent_Console/blob/eb8764a2d4291d573f61c6e7f138b099561addb6/evals/manuals/answer_reviews.json)
+
+</details>
+
+## [Coding Agent Harness](https://github.com/wangyuxun6699/learn_claude_code_langchain)
+
+我沿用 [shareAI-lab/learn-claude-code](https://github.com/shareAI-lab/learn-claude-code) 的章节结构，用 Python 重构了 **17 章**可运行示例。LangChain 提供模型、工具和中间件接口，LangGraph 驱动模型与工具之间的循环，传递每一步的消息状态。
+
+[Agent Loop](https://github.com/wangyuxun6699/learn_claude_code_langchain/tree/main/s01_agent_loop) → 工具调用 → [权限](https://github.com/wangyuxun6699/learn_claude_code_langchain/tree/main/s03_permission) → [上下文](https://github.com/wangyuxun6699/learn_claude_code_langchain/tree/main/s08_context_compact) → 子智能体 → 记忆 → [工作流恢复](https://github.com/wangyuxun6699/learn_claude_code_langchain/tree/main/s16_workflow_runtime) → [目标验收](https://github.com/wangyuxun6699/learn_claude_code_langchain/tree/main/s17_goal_loop)
+
+- [第 16 章 · 无密钥演示](https://github.com/wangyuxun6699/learn_claude_code_langchain/blob/f003bda35ff5ba51200b6bd6801df1dfe8eb0dc5/s16_workflow_runtime/code.py#L511-L525)　并行审查后汇总失败，还要把审查费再付一遍吗？用原 `runId` 续跑，输入没变的调用能复用日志里的结果。无密钥演示首次调用 **9 次**，续跑新增 **0 次**。
+- [第 17 章 · 独立验收](https://github.com/wangyuxun6699/learn_claude_code_langchain/blob/f003bda35ff5ba51200b6bd6801df1dfe8eb0dc5/s17_goal_loop/code.py#L232-L260)　模型停止调用工具时，另一次模型调用会检查测试输出和退出码。光说“修好了”还不够。
+
+<details>
+<summary>从第一条命令到恢复演示</summary>
+
+第 1 章只给 `create_agent` 一个命令行工具。模型执行命令，读回结果，再决定下一步。第 3 章用权限中间件拦下需要确认的操作。到第 8 章，遇到几万字的命令输出，我把原文落盘，只在上下文里留下文件路径和预览。
+
+在仓库根目录安装[依赖](https://github.com/wangyuxun6699/learn_claude_code_langchain/blob/main/requirements.txt)后运行第 16 章。比较两次运行的 `agents` 计数和日志中的缓存命中记录。
+
+`python -m s16_workflow_runtime.code demo`
+
+</details>
 
 ## 华工激光
 
-**AI 应用工程师（实习）** · 2026 年 4 月至 9 月
+**AI 应用工程师（实习）**　2026 年 4 月至 9 月
 
-### 知识库检索与评测
+检索结果有时全是摘要，模型知道该看哪份文档，却找不到操作步骤。我清洗了 **8,600 多份** Confluence 页面、Word 和 Markdown 文档，参与了从 Chroma 到 Milvus 的迁移，再按文档 ID 取回正文片段做重排。
 
-我清洗了 8,600 多份 Confluence 页面、Word 文档和 Markdown 文件，参与了从 Chroma 到 Milvus 的迁移。检索时，排在前面的结果有时全是摘要。模型知道该看哪份文档，却看不到具体的操作步骤。我改用文档 ID 找回对应的正文片段，再交给重排模型筛选。
+我整理了 **300 道业务题**做内部评测。引入 `bge-reranker-v2-m3` 后，片段 Recall@5 从 **94% 提升到 99.3%**。随后我逐步缩减候选集，单独测量重排阶段的耗时。
 
-我整理了 **300 道业务问题**做评测。引入 `bge-reranker-v2-m3` 后，文档切片的 **Recall@5 从 94% 提高到 99.3%**。接着我把每次送去重排的候选片段从 50 个减到 20 个。重排耗时从 **12.6 秒降至 2.8 秒**，召回率仍在 **98% 以上**。
+<details>
+<summary>上线追踪、市场自助查询与工艺参数选择</summary>
 
-上线后，我把每次查询召回的片段、耗时和用户反馈记在一起。有人反馈答案不对时，可以沿着记录查到原文在哪一步被漏掉了。我也参与了服务的 Kubernetes 部署，用 Prometheus 和 Grafana 监控运行状态。
+**上线追踪。** 我把召回片段、分段耗时和用户反馈关联到同一次查询。遇到错答，可以回查原文在哪一步被漏掉。我参与了 Kubernetes 部署，用 Prometheus 和 Grafana 监控服务。
 
-### 市场数据自助查询
+**市场自助查询。** 复盘一场活动时，市场同事过去要跨团队反复取数。我梳理活动与渠道效果的指标口径，接入开源 [SQLBot](https://github.com/dataease/SQLBot)，让同事直接用自然语言提问、查看数据和图表。
 
-市场同事复盘一场活动，想比较不同渠道的效果，往往得找其他团队反复取数。我梳理了营销活动和渠道效果的指标口径，用开源的 [SQLBot](https://github.com/dataease/SQLBot) 搭建了自助查询入口。现在，市场同事可以直接用自然语言提问，查看结果和图表。
+**部门工具。** 我把资料整理、选题和公众号初稿撰写做成可复用的 Skills，还为工艺部门开发了接入 RAGFlow 的 Agent，辅助工程师选择工艺参数。
 
-我也把资料整理、选题和公众号初稿撰写做成了市场部可以复用的 Skills。另外，我为工艺部门开发了一个接入 RAGFlow 的 Agent，辅助工程师选择工艺参数。
+</details>
 
-## 编程智能体
+## 精选开源贡献
 
-### [Coding Agent Harness](https://github.com/wangyuxun6699/learn_claude_code_langchain) · 从一次工具调用到任务恢复
+- [Agent&nbsp;Console&nbsp;#11](https://github.com/ichliebewxy/Agent_Console/pull/11)　替换同名文档时，等文件、Milvus 向量和父块全部就绪再切换 SQLite 版本指针。四处故障注入都能搜到旧版，成功重试后只命中新版。
+- [Agent&nbsp;Console&nbsp;#12](https://github.com/ichliebewxy/Agent_Console/pull/12)　同一会话在读历史前加锁，保存回复后释放。普通和流式并发测试都保住了两问两答的顺序，不同会话仍能并行。
+- [TradingAgents-astock&nbsp;#83](https://github.com/simonlin1212/TradingAgents-astock/pull/83)　我用真实 API 排查结构化输出失败，按模型能力分派参数，并用回归测试核对请求。
+- [PilotDeck&nbsp;#357](https://github.com/OpenBMB/PilotDeck/pull/357)　工作区选择器困在 C 盘。我加了盘符列表，手动核对盘符跳转和路径补全。
+- [webqa-agent&nbsp;#145](https://github.com/MigoXLab/webqa-agent/pull/145)　修复 Windows 下的信号注册和 MCP 启动，补了 5 个测试。
 
-我把 Claude Code 这类编程智能体的运行机制用langchain框架拆成了 **17 章**，每章都有能跑的 Python 代码。[第一章](https://github.com/wangyuxun6699/learn_claude_code_langchain/tree/main/s01_agent_loop)很短，给 `create_agent` 一个命令行工具就能看到模型执行命令、读回结果，再决定下一步。
+<details>
+<summary>模型请求参数与 Windows 兼容性细节</summary>
 
-[第 16 章的断点恢复](https://github.com/wangyuxun6699/learn_claude_code_langchain/tree/main/s16_workflow_runtime)解决了一个很费钱的问题。几个 Agent 并行审查不同模块，汇总意见时出了错，重跑一次就得再付一遍审查费用。为此，我把每次调用的结果写进运行日志。带着原来的 `runId` 续跑时，参数没变的调用可以直接复用结果。
+**TradingAgents-astock。** DeepSeek V4 和 Reasoner 接受工具定义，却拒绝 LangChain 强制指定工具的 `tool_choice`。我保留字段约束，省去强制调用参数。MiniMax M2 系列保留 `tool_choice`，用 `reasoning_split` 分开推理过程和最终报告。
 
-工具执行前，[权限中间件](https://github.com/wangyuxun6699/learn_claude_code_langchain/tree/main/s03_permission)决定哪些操作要先征得同意。遇到几万字的命令输出，[上下文压缩](https://github.com/wangyuxun6699/learn_claude_code_langchain/tree/main/s08_context_compact)会把大段结果存到磁盘，给模型留下路径和预览。到了[目标验收](https://github.com/wangyuxun6699/learn_claude_code_langchain/tree/main/s17_goal_loop)，我用一次独立的模型调用检查已有的执行记录，确认测试是否真的通过。
+**OpenBMB / PilotDeck。** 文件浏览接口列出可访问的盘符，在根目录点“上一级”就能换盘。输入 `D:` 时自动补上反斜杠，列出 D 盘目录。
 
-### [Agent Console](https://github.com/ichliebewxy/Agent_Console) · 工具超时以后
+**MigoXLab / webqa-agent。** Windows 没有 `SIGHUP`，Flash 引擎一启动就退出。我让它只注册和恢复可用信号，再通过 `shutil.which()` 找到 `chrome-devtools-mcp` 的 `.cmd` 启动脚本。测试也覆盖命令缺失和指定绝对路径。
 
-工具已经写完文件，回传结果时连接断了，Agent 会不会再写一次？我在 Agent Console 里做了个[故障复现实验](https://github.com/ichliebewxy/Agent_Console/pull/37)。第一次写入成功后模拟超时，重试时故意多插了一次读取。只按调用顺序判断，第二次写入就会被当成新操作。
+</details>
 
-我给每次工具调用留了一张回执，记下运行编号、步骤、工具名、参数摘要，以及同一轮里这是第几次执行相同操作。重试时即使多了一次读取，也能找到原来的回执。这个实验里，**两轮尝试只写了一次**。如果本来就要连写两次，第二次也会照常执行。
+[按项目查看全部合并记录 →](https://github.com/wangyuxun6699/wangyuxun6699/blob/main/CONTRIBUTIONS.md)
 
-还有一种情况更棘手。日志只记了开始，外部系统到底有没有写成功？这时程序会暂停，等人核实后再决定要不要重试。
+## [VibeHard](https://ldcx.tech/vibehard)
 
-复制文件时程序崩溃，用户可能只拿到半个工作区。我把[工作区提交](https://github.com/ichliebewxy/Agent_Console/pull/16)改成先在独立目录准备完整版本，再原子切换版本指针。即使复制中断，用户也能打开完整的上一版。
+我独立开发了这套硬件设计工具，用它设计了一块 **72 × 48 mm 双摄核心板**。从主控、内存和电源管理芯片选型，到物料清单、双摄连接、原理图和六层 PCB 布线，都能在[完整演示](https://github.com/user-attachments/assets/13885e61-ffdd-4156-a32a-5bc788998030)里看到。
 
-我还接入了 [LangChain 会话检查点](https://github.com/ichliebewxy/Agent_Console/pull/42)，让本轮权限和召回的记忆只在调用模型时生效。重做 [Vue 工作台](https://github.com/ichliebewxy/Agent_Console/pull/41)时，我把目录、权限和验收条件放到输入框旁边。手机上点开任务详情，就能看到刚才调用过哪些工具。
-
-### Agent Console · 检索命中了，证据够用吗？
-
-我通过 FastAPI 接口上传了 5 份技术文档，用 [32 道题评测检索效果](https://github.com/ichliebewxy/Agent_Console/pull/39)。有一道题问同名文档什么时候切换版本，还问排障时要检查哪个文件的写权限。Milvus 把版本切换的说明排在第一，前五条里却找不到文件名。只看 Hit@5，这道题已经算命中。
-
-类似的情况出现了三次。纯向量检索在 24 道可答题上全部命中，找齐证据的只有 21 道。我让系统逐条核对引文，缺哪一问就补查哪一问。补查一次后，系统找到了写着 `data/parent_chunks.json` 的那段排障说明。
-
-<p align="center">
-  <a href="https://github.com/ichliebewxy/Agent_Console/pull/40"><picture>
-    <source media="(max-width: 620px)" srcset="./assets/retrieval-compact.svg">
-    <img src="./assets/retrieval.svg" width="100%" alt="LangSmith 的 32 题对照实验。基线误答了 N01、N07、N08。两组均答对 24 道可答题，8 道无答案题中正确拒答从 5 道提高到 8 道。">
-  </picture></a>
+<p>
+<a href="https://github.com/user-attachments/assets/13885e61-ffdd-4156-a32a-5bc788998030"><picture>
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 620px)" srcset="./assets/vibehard-layers-compact-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/vibehard-layers-still.svg">
+  <source media="(max-width: 620px)" srcset="./assets/vibehard-layers-compact.svg">
+  <img src="./assets/vibehard-layers.svg" width="100%" alt="VibeHard 双摄核心板的六层 PCB 逐层展开再合拢。点击播放 50 秒演示。Python、C++、TypeScript、LangChain、LangGraph、FastAPI、Vue.js 和 Docker。">
+</picture></a>
 </p>
 
-在[这组 LangSmith 对照实验](https://github.com/ichliebewxy/Agent_Console/pull/40)里，基线和最终版本都答对了 **24/24** 道可答题。剩下 8 道题，文档里压根没有答案。基线模型有三次先说不知道，接着又猜了一个答案。加上证据核验和按需补检后，正确拒答从 **5/8 提高到 8/8**。
-
-## 硬件与设计工具
-
-### [VibeHard](https://ldcx.tech/vibehard)
-
-这段 **50 秒**的演示记录了我用 VibeHard 设计一块双摄核心板的过程。先选主控、内存和电源管理芯片，生成物料清单，再把两路摄像头接到主控。你可以沿着这些连接一路看到原理图和六层 PCB。
+**50 秒演示 · 00:31–00:41**　看信号线怎样从主控下方密集的 BGA 焊盘引出，再看六层板展开、合回装好元件的 3D 整板。
 
 https://github.com/user-attachments/assets/13885e61-ffdd-4156-a32a-5bc788998030
 
-我最想让你看的是 **00:31 到 00:41** 这十秒。镜头先贴着主控下方的焊盘，能看到信号线怎么从密集的球栅阵列里引出来。接着六层板逐层展开，最后再合回装好元件的 3D 整板。
+### [VibeBoard](https://github.com/wangyuxun6699/vibeborad_ts)
 
-### [VibeBoard](https://github.com/wangyuxun6699/vibeborad_ts) · 在浏览器里给真板烧录
+我把 ESP32-S3、黄山派和 Nordic 开发板的 [USB 烧录](https://github.com/wangyuxun6699/vibeborad_ts/pull/1)放进同一个网页。在 Windows Edge 上，我用一块 **ESP32-S3 真板**验证了错密码拦截、烧录和重启后联网。
 
-我把 ESP32-S3、黄山派和 Nordic 开发板的 [USB 固件烧录](https://github.com/wangyuxun6699/vibeborad_ts/pull/1)放在了同一个网页里。给 ESP32-S3 配网时，我希望用户输错密码能当场知道，省得刷完固件、等板子重启，再去翻串口日志。
+<details>
+<summary>怎样在刷机前发现 Wi-Fi 密码输错了？</summary>
 
-给开发板[预装兼容的配网固件](https://github.com/wangyuxun6699/vibeborad_ts/pull/4)后，网页就能通过 USB 让板子扫描附近网络。等密码验证通过，板子通过 DHCP 拿到 IP 地址，烧录按钮才会亮起来。我用 Windows 上的 Edge 浏览器接了一块 ESP32-S3，实测了输错密码时的拦截、烧录和重启后联网，后来又接入了[首次烧录后的蓝牙配网和定向 OTA 更新](https://github.com/wangyuxun6699/vibeborad_ts/pull/5)。
+以前要刷完固件、等板子重启，再翻串口日志。现在先[预装兼容的配网固件](https://github.com/wangyuxun6699/vibeborad_ts/pull/4)，网页通过 USB 让板子扫描附近网络，密码验证通过并由 DHCP 分配 IP 后，烧录按钮才亮起。后来我又接入了[首次烧录后的 BluFi 蓝牙配网和定向 OTA 更新](https://github.com/wangyuxun6699/vibeborad_ts/pull/5)。
 
-### 城市规划图生成 Agent
+</details>
 
-我参与开发了一套把自然语言需求转成城市规划图的工具。Agent 从描述里提取功能分区、道路布局和建筑风格，生成方案时还要考虑容积率、控规和用地红线。
+## 技术写作与其他经历
 
-我用 QGIS 和 OpenStreetMap 整理城市鸟瞰图和配套文字，用这些图文数据训练 SDXL 1.0，再通过 FastAPI 把服务部署到内网。规划人员可以审核生成的方案，导出 PDF 或 DXF 图纸。
-
-## 代表性开源贡献
-
-**替换知识库文档时，旧版仍可检索**　[Agent&nbsp;Console&nbsp;#11](https://github.com/ichliebewxy/Agent_Console/pull/11)
-
-上传同名文档时，如果向量只写了一半，旧文档还能搜到吗？我给每次上传分配独立的版本号，等原文件、Milvus 向量和父文本块全部写完，才更新 SQLite 里的版本指针。我在生成向量、写入向量、保存父块和提交事务时分别模拟故障，确认失败后旧版仍可检索，重试成功后只会命中新版。
-
-**避免并发请求覆盖聊天记录**　[Agent&nbsp;Console&nbsp;#12](https://github.com/ichliebewxy/Agent_Console/pull/12)
-
-连发两个问题时，两次请求可能读到同一份聊天记录，后一轮写入时就会覆盖前一轮。我让每次请求在读取历史前先拿到会话锁，存完回复再释放。不同会话仍能并行。我给普通和流式接口都加了并发测试，确认两问两答按顺序完整保存。
-
-**适配 DeepSeek 和 MiniMax 的结构化输出**　[TradingAgents-astock&nbsp;#83](https://github.com/simonlin1212/TradingAgents-astock/pull/83)
-
-用真实 API 对照测试时，我发现 DeepSeek V4 和 Reasoner 接受工具定义，却会拒绝 LangChain 用来强制指定工具的 `tool_choice`。我给模型加了能力表，让这两类模型保留输出字段约束，省去强制调用参数。MiniMax M2 系列则保留 `tool_choice`，并启用 `reasoning_split` 分离推理过程和最终报告。
-
-**让 Windows 用户能跨盘选择工作区**　[OpenBMB&nbsp;/&nbsp;PilotDeck&nbsp;#357](https://github.com/OpenBMB/PilotDeck/pull/357)
-
-项目放在 D 盘，选择器却只能从 C 盘的用户目录往下找。我给文件浏览接口加了盘符列表，在任意盘的根目录点“上一级”就能换盘。直接输入 `D:` 时，选择器会自动补上反斜杠，列出 D 盘下的文件夹。
-
-**修复 Windows 上的浏览器自动化启动故障**　[MigoXLab&nbsp;/&nbsp;webqa-agent&nbsp;#145](https://github.com/MigoXLab/webqa-agent/pull/145)
-
-Windows 没有 `SIGHUP`，Flash 引擎注册信号时就会退出。修好后，我又发现它启动不了 `chrome-devtools-mcp`。我让引擎只处理系统支持的信号，并在创建子进程前用 `shutil.which()` 定位 `.cmd` 启动脚本，还补了 5 个测试，覆盖信号注册与恢复、命令缺失和指定绝对路径等情况。
-
-## 从 C++ 到技术写作
-
-我写 C++ 是从算法竞赛开始的。印象最深的是一次用 BFS 在大矩阵里找最大连通块。后来写 AVL 树，我在纸上反复画 LL、LR、RR、RL 四种旋转，想弄清楚每次旋转后，哪根指针该指向哪里。
-
-我把这段经历写进了[《作为一名普通人，算法到底意味着什么》](https://blog.csdn.net/kisbad/article/details/159437144)。现在调 Agent，我还是会把出错前后的状态摊开看，只不过纸上的树换成了 LangSmith 里的调用记录。下面几篇是我在 [CSDN](https://blog.csdn.net/kisbad) 上写的调试笔记。
+我的 Agent 调试笔记写在 [CSDN](https://blog.csdn.net/kisbad)。
 
 [任务中断后怎么继续](https://blog.csdn.net/kisbad/article/details/163353753) · [用 LangSmith 追踪一次调用](https://blog.csdn.net/kisbad/article/details/163474766) · [怎么评测 Agent](https://blog.csdn.net/kisbad/article/details/163605182)
+
+<details>
+<summary>从 C++ 算法竞赛到 Agent 调试</summary>
+
+我写 C++ 是从算法竞赛开始的。印象最深的是用 BFS 在大矩阵里找最大连通块。后来学 AVL 树，我反复画出 LL、LR、RR、RL 四种旋转，逐根核对指针的去向。现在调 Agent，我还是会把出错前后的状态摊开看，纸上的树换成了 LangSmith 里的调用记录。
+
+[《作为一名普通人，算法到底意味着什么》](https://blog.csdn.net/kisbad/article/details/159437144)
+
+</details>
+
+<details>
+<summary>城市规划图生成 Agent</summary>
+
+我参与开发了一套从自然语言生成城市规划图的工具。Agent 从描述里提取功能分区、道路布局和建筑风格，生成时考虑容积率、控规和用地红线。
+
+我用 QGIS 和 OpenStreetMap 整理城市鸟瞰图和配套文字，用这些图文数据训练 SDXL 1.0，再通过 FastAPI 把服务部署到内网。规划人员可以审核方案并导出 PDF 或 DXF 图纸。
+
+</details>

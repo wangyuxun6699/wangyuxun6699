@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="192" viewBox="0 0 1000 192" role="img" aria-labelledby="title desc">
+<title id="title">Direct vs. planned execution on 24 tasks</title><desc id="desc">Direct 22/24, 1.51 s, 48 requests. Workflow 20/24, 10.70 s, 170 requests.</desc>
+<rect width="1000" height="192" rx="15" fill="#0d1c33"/>
+<rect x=".6" y=".6" width="998.8" height="190.8" rx="14.5" fill="none" stroke="#2b435f" stroke-width="1.2"/>
+<path d="M27 55L973 55" stroke="#29405a" stroke-width="1.2"/>
+<text x="30" y="36" text-anchor="start" fill="#b2c5dc" font-family="system-ui,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="18" font-weight="500">Execution</text>
+<circle cx="36" cy="93" r="5.7" fill="#67e8dd"/>
+<text x="54" y="100" text-anchor="start" fill="#67e8dd" font-family="system-ui,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" font-weight="600">Direct</text>
+<path d="M36 145l7 7-7 7-7-7Z" fill="#ffcc70"/>
+<text x="54" y="159" text-anchor="start" fill="#ffcc70" font-family="system-ui,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" font-weight="600">Workflow</text>
+<text x="215" y="36" text-anchor="start" fill="#b2c5dc" font-family="system-ui,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="18" font-weight="500">Tasks passed</text>
+<rect x="215" y="89" width="122" height="6" rx="3" fill="#273b55"/>
+<rect x="215" y="89" width="111.83" height="6" rx="3" fill="#67e8dd"/>
+<text x="439" y="100" text-anchor="end" fill="#f4f8ff" font-family="ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="23" font-weight="600">22/24</text>
+<rect x="215" y="148" width="122" height="6" rx="3" fill="#273b55"/>
+<rect x="215" y="148" width="101.67" height="6" rx="3" fill="#ffcc70"/>
+<text x="439" y="159" text-anchor="end" fill="#f4f8ff" font-family="ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="23" font-weight="600">20/24</text>
+<text x="479" y="36" text-anchor="start" fill="#b2c5dc" font-family="system-ui,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="18" font-weight="500">/chat P50</text>
+<rect x="479" y="89" width="122" height="6" rx="3" fill="#273b55"/>
+<rect x="479" y="89" width="15.31" height="6" rx="3" fill="#67e8dd"/>
+<text x="703" y="100" text-anchor="end" fill="#f4f8ff" font-family="ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="23" font-weight="600">1.51 s</text>
+<rect x="479" y="148" width="122" height="6" rx="3" fill="#273b55"/>
+<rect x="479" y="148" width="108.81" height="6" rx="3" fill="#ffcc70"/>
+<text x="703" y="159" text-anchor="end" fill="#f4f8ff" font-family="ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="23" font-weight="600">10.70 s</text>
+<text x="743" y="36" text-anchor="start" fill="#b2c5dc" font-family="system-ui,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="18" font-weight="500">Model requests</text>
+<rect x="743" y="89" width="122" height="6" rx="3" fill="#273b55"/>
+<rect x="743" y="89" width="32.53" height="6" rx="3" fill="#67e8dd"/>
+<text x="967" y="100" text-anchor="end" fill="#f4f8ff" font-family="ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="23" font-weight="600">48</text>
+<rect x="743" y="148" width="122" height="6" rx="3" fill="#273b55"/>
+<rect x="743" y="148" width="115.22" height="6" rx="3" fill="#ffcc70"/>
+<text x="967" y="159" text-anchor="end" fill="#f4f8ff" font-family="ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="23" font-weight="600">170</text>
+</svg>

@@ -1,123 +1,208 @@
+<h1 align="center">王宇讯 · AI Agent Engineer</h1>
+<p align="center"><strong>Coding&nbsp;Agent · Agent&nbsp;Runtime · Agent&nbsp;Evaluation</strong></p>
+
 <p>
-  <a href="#vibehard"><picture>
-    <source media="(max-width: 620px)" srcset="./assets/vibehard-layers-compact.svg">
-    <img src="./assets/vibehard-layers.svg" width="100%" alt="YuXun Wang · Coding agents and hardware. The six layers of VibeHard’s 72 × 48 mm dual-camera PCB separate and reassemble. Watch the full demo. Python · C++ · TypeScript · LangChain · LangGraph · FastAPI · Vue.js · Docker">
-  </picture></a>
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/agent-banner-still.png">
+  <img src="./assets/agent-banner.svg" width="100%" alt="A coding robot blinks and taps alternating keys, typing agent() and eval() as gold pulses travel along the circuits on either side.">
+</picture>
 </p>
 
-[中文](https://github.com/wangyuxun6699) · [HGLaser](#hglaser) · [Selected PRs](#selected-merged-pull-requests) · [Merged PRs](https://github.com/wangyuxun6699/wangyuxun6699/blob/main/CONTRIBUTIONS.md) · [CSDN](https://blog.csdn.net/kisbad)
+<p align="center">
+  <a href="https://github.com/wangyuxun6699"><strong>中文</strong></a> · <a href="#agent-console">Console</a> · <a href="#coding-agent-harness">Harness</a> · <a href="#hglaser">HGLaser</a> · <a href="#selected-contributions">PRs</a> · <a href="#vibehard">PCB</a> · <a href="https://blog.csdn.net/kisbad">CSDN</a>
+</p>
 
-I’m YuXun Wang. I build **coding agents, retrieval systems and hardware design tools**. I use Python and **LangChain** to connect models to knowledge bases and MCP tools. With **LangGraph**, I build multi-step workflows that can resume from a checkpoint.
+**The file is on disk, but the reply timed out. Should the agent write it again?**<br>
+I’m YuXun Wang, looking for an AI agent engineering role. I use Python, LangChain and LangGraph to build coding agents that can recover from failures and check their own work.
 
-At HGLaser, I cut reranking time from **12.6 to 2.8 seconds** while [improving search](#retrieval-and-evaluation) for an enterprise knowledge base. In [Agent Console](https://github.com/ichliebewxy/Agent_Console), I work on tool timeouts, workflow recovery and missing evidence in search results.
+- [Retries](https://github.com/ichliebewxy/Agent_Console/blob/main/docs/agent-review/probe_retry.py) · I added a read on retry. **Two attempts produced one simulated write.**
+- [Execution](https://github.com/ichliebewxy/Agent_Console/blob/main/evals/live_results.json) · On 24 short synthetic tasks, direct execution passed **22** and the planning workflow passed **20**.
+- [HGLaser](#hglaser) · With 20 candidates instead of 50, **reranking fell from 12.6 s to 2.8 s** at ≥98% Recall@5.
 
-I also built [VibeHard](#vibehard) independently. The **50-second demo** follows a dual-camera board from component selection to six-layer PCB routing.
+## [Agent Console](https://github.com/ichliebewxy/Agent_Console)
+
+I contributed [tool receipts, workflow recovery and delivery checks](https://github.com/ichliebewxy/Agent_Console/pull/37) to this open-source workbench. I also worked on session memory and retrieval evaluation.
+
+### How can a retry recognize a previous write?
+
+I simulated a timeout after a tool had saved a successful receipt. On retry, the agent read a file first. The write moved from slot one to slot two, so a position-based lookup would miss the receipt.
+
+I keyed each receipt by **run, step, tool, normalized argument digest** and **occurrence of that action within the attempt**. Reads stay live. A matching write returns its recorded result. Two intentional writes with identical inputs still run twice.
+
+> **If the journal only says “started,” pause.** A person checks the external system before retrying from the current checkpoint. Changed inputs, a new run or a downstream service without idempotency keys can still lead to duplicates.
+
+[Receipt logic](https://github.com/ichliebewxy/Agent_Console/blob/b86f5a55515883df8f500826cf6790ec41d8c600/backend/tool_instrumentation.py#L88-L181) · [Regression tests](https://github.com/ichliebewxy/Agent_Console/blob/main/backend/tests/test_tool_replay.py) · [Offline probe](https://github.com/ichliebewxy/Agent_Console/blob/main/docs/agent-review/probe_retry.py) · [Run instructions](https://github.com/ichliebewxy/Agent_Console/blob/main/evals/README.md#先看一条失败的任务)
+
+### Does planning pay off on short tasks?
+
+I ran each of the 24 tasks once per route with `deepseek-flash`. When the agent claimed success, a separate check downloaded the files and scored their contents.
+
+<p>
+<a href="https://github.com/ichliebewxy/Agent_Console/blob/main/evals/live_results.json"><picture>
+  <source media="(max-width: 700px)" srcset="./assets/routes-compact-en.svg">
+  <img src="./assets/routes-en.svg" width="100%" alt="Direct vs. planned workflow on 24 tasks. Correct deliveries 22 vs. 20, /chat P50 latency 1.51 s vs. 10.70 s, actual model requests 48 vs. 170.">
+</picture></a>
+</p>
+
+The workflow added planning and reflection. It took longer and failed two more tasks. Long jobs that need recovery deserve a separate benchmark.
+
+<details>
+<summary>Why did 171 callbacks produce only 170 requests?</summary>
+
+Both routes had one file-writing tool and the same 10 text, 7 table and 7 multi-file tasks. `/chat` latency includes failures and excludes downloads. The scorer takes the 12th of 24 sorted times for P50. On `26-bundle`, the request limit stopped callback 11 before it reached the model.
+
+Both routes failed `05-file` and `08-file`. The workflow also returned incorrect contents for `11-table` and `15-table`. A single pass over a small synthetic set cannot predict production success rates.
+
+[Task set](https://github.com/ichliebewxy/Agent_Console/blob/main/evals/agent_cases.json) · [Scoring code](https://github.com/ichliebewxy/Agent_Console/blob/b86f5a55515883df8f500826cf6790ec41d8c600/evals/delivery_scoring.py#L116-L145) · [Experiment log](https://github.com/ichliebewxy/Agent_Console/blob/main/evals/README.md#真实模型配对试验)
+
+</details>
+
+<details>
+<summary>What can ship, what can resume, and who approves a tool call?</summary>
+
+- **Delivery.** I check required files, table columns and test exit codes. A missing file pauses the workflow so the user can request a retry. [Demo](https://github.com/ichliebewxy/Agent_Console/blob/main/docs/agent-review/demo_delivery.py) · [Tests](https://github.com/ichliebewxy/Agent_Console/blob/main/backend/tests/test_delivery_acceptance.py)
+- **Recovery.** Resume at the current checkpoint or fork an earlier one while keeping the original downloads. I changed [workspace publishing](https://github.com/ichliebewxy/Agent_Console/pull/16) to stage a complete copy and atomically switch the version pointer. An interrupted copy leaves the previous version intact. [Checkpoint tests](https://github.com/ichliebewxy/Agent_Console/blob/main/backend/tests/test_checkpoint_service.py)
+- **Permissions.** With approval enabled, MCP calls wait for consent. Rejection or timeout blocks execution. In Docker mode each command gets a fresh snapshot of the managed workspace. Temporary changes disappear with the container. [Approval tests](https://github.com/ichliebewxy/Agent_Console/blob/main/backend/tests/test_tool_approvals.py) · [Isolation checks](https://github.com/ichliebewxy/Agent_Console/blob/main/evals/ISOLATION.md)
+
+</details>
+
+<details>
+<summary>What belongs in session history, and what expires after a turn?</summary>
+
+I added [LangChain checkpoints](https://github.com/ichliebewxy/Agent_Console/pull/42) to regular chats. Streaming and non-streaming requests share a thread for the same user and session. The working directory, permissions, skills and memories recalled from mem0 enter the model prompt only for that turn. A broken stream leaves no partial reply in the next turn. [Session tests](https://github.com/ichliebewxy/Agent_Console/blob/main/backend/tests/test_chat_sessions.py) · [Memory evaluation](https://github.com/ichliebewxy/Agent_Console/blob/main/evals/MEMORY.md)
+
+In the [Vue workbench redesign](https://github.com/ichliebewxy/Agent_Console/pull/41), I moved the directory, permissions and acceptance criteria next to the prompt. On mobile, the task drawer shows which tools ran. This PR merged into `rag-answer-abstention`.
+
+</details>
+
+<details>
+<summary>When does a retrieval hit leave half the question unanswered?</summary>
+
+**Retrieval.** I uploaded five manuals through FastAPI and compared three Milvus retrieval strategies on 32 development questions. In [LangSmith](https://github.com/ichliebewxy/Agent_Console/pull/39), Hit@5 was 24/24 on the answerable questions for every strategy. The top five contained *all* required evidence for **21** questions with vector search, **22** with hybrid search and **23** after merging parent chunks. [Rankings](https://github.com/ichliebewxy/Agent_Console/blob/main/evals/manuals/RANKS.md)
+
+M04 asked when a replacement document becomes visible and which file needs write access. The top result covered the version switch. A backup list mentioned the filename, but only a second search by subquestion found the instruction to check write access to `data/parent_chunks.json`.
+
+**Final answers.** On the same set, the baseline and the version with citation checks and targeted retrieval both answered **24/24** answerable questions correctly. The automatic judge credited all eight baseline abstentions. An independent AI review caught guesses after disclaimers on N01, N07 and N08. With those corrections, valid abstentions rose from **5/8 to 8/8**.
+
+<p>
+<a href="https://github.com/ichliebewxy/Agent_Console/pull/40"><picture>
+  <source media="(max-width: 620px)" srcset="./assets/retrieval-compact-en.svg">
+  <img src="./assets/retrieval-en.svg" width="100%" alt="Reviewed scores. The baseline passed 29 of 32, missing N01, N07 and N08. Citation checks and targeted retrieval passed all 32.">
+</picture></a>
+</p>
+
+Both experiments used a small development set with no independent holdout. [#40](https://github.com/ichliebewxy/Agent_Console/pull/40) merged into `langsmith-rag-evaluation`. The answer experiment is absent from the current `main`. [Pinned report](https://github.com/ichliebewxy/Agent_Console/blob/eb8764a2d4291d573f61c6e7f138b099561addb6/evals/ANSWERS.md) · [Follow-up logic](https://github.com/ichliebewxy/Agent_Console/blob/eb8764a2d4291d573f61c6e7f138b099561addb6/backend/kb_turn.py#L15-L26) · [Tests](https://github.com/ichliebewxy/Agent_Console/blob/eb8764a2d4291d573f61c6e7f138b099561addb6/backend/tests/test_kb_followup.py) · [Review decisions](https://github.com/ichliebewxy/Agent_Console/blob/eb8764a2d4291d573f61c6e7f138b099561addb6/evals/manuals/answer_reviews.json)
+
+</details>
+
+## [Coding Agent Harness](https://github.com/wangyuxun6699/learn_claude_code_langchain)
+
+I adapted the **17 chapters** of [shareAI-lab/learn-claude-code](https://github.com/shareAI-lab/learn-claude-code) into runnable Python examples. I kept the chapter structure and rebuilt the examples around LangChain’s model, tool and middleware interfaces. LangGraph runs the model–tool loop and carries message state between steps.
+
+[Agent loop](https://github.com/wangyuxun6699/learn_claude_code_langchain/tree/main/s01_agent_loop) → tools → [permissions](https://github.com/wangyuxun6699/learn_claude_code_langchain/tree/main/s03_permission) → [context](https://github.com/wangyuxun6699/learn_claude_code_langchain/tree/main/s08_context_compact) → subagents → memory → [recovery](https://github.com/wangyuxun6699/learn_claude_code_langchain/tree/main/s16_workflow_runtime) → [acceptance](https://github.com/wangyuxun6699/learn_claude_code_langchain/tree/main/s17_goal_loop)
+
+- [Ch. 16 · No-key demo](https://github.com/wangyuxun6699/learn_claude_code_langchain/blob/f003bda35ff5ba51200b6bd6801df1dfe8eb0dc5/s16_workflow_runtime/code.py#L511-L525) · If merging parallel code reviews fails, why pay for those reviews again? Resume with the same `runId` to reuse journaled calls with unchanged inputs. The demo makes **9 mock calls**, then **0 on resume**.
+- [Ch. 17 · Goal check](https://github.com/wangyuxun6699/learn_claude_code_langchain/blob/f003bda35ff5ba51200b6bd6801df1dfe8eb0dc5/s17_goal_loop/code.py#L232-L260) · When the agent stops, a separate model call looks for evidence such as test output and exit codes. “Fixed” alone won’t pass.
+
+<details>
+<summary>From the first command to a resumable run</summary>
+
+In chapter 1, I give `create_agent` one shell tool. The model runs a command, reads its output and chooses the next step. Chapter 3 adds middleware to intercept actions that need approval. In chapter 8, long outputs go to disk, leaving a preview and path in context.
+
+Install the [dependencies](https://github.com/wangyuxun6699/learn_claude_code_langchain/blob/main/requirements.txt) and run this from the repository root. Compare the `agents` counters and journal hits across both runs.
+
+`python -m s16_workflow_runtime.code demo`
+
+</details>
 
 ## HGLaser
 
-**AI Application Engineering Intern** · April to September 2026
+**AI Application Engineering Intern** · April–September 2026
 
-### Retrieval and evaluation
+Search sometimes returned five summaries and no instructions. I cleaned **8,600+** Confluence pages, Word files and Markdown documents, helped migrate from Chroma to Milvus and used document IDs to fetch full-text passages for reranking.
 
-I cleaned more than 8,600 technical documents from Confluence, Word and Markdown and helped migrate the index from Chroma to Milvus. Sometimes every top result was a summary. The model knew which document mattered but couldn’t see the instructions inside it. I used document IDs to fetch the corresponding passages from the full text and sent those passages to the reranker.
+I assembled **300 business questions** for internal evaluation. Adding `bge-reranker-v2-m3` raised passage Recall@5 from **94% to 99.3%**. I then tested smaller candidate sets, timing the reranking stage separately from the full query.
 
-I assembled an evaluation set of **300 business questions**. Adding `bge-reranker-v2-m3` raised **passage Recall@5 from 94% to 99.3%**. I then reduced the number of candidates per query from 50 to 20. **Reranking time fell from 12.6 to 2.8 seconds**, with recall still **at or above 98%**.
+<details>
+<summary>Production tracing, marketing analytics and process engineering</summary>
 
-In production, I logged the retrieved passages, stage timings and user feedback together. When someone flagged a bad answer, I could trace where the relevant passage dropped out. I also helped deploy the service on Kubernetes and monitored it with Prometheus and Grafana.
+**Tracing.** I logged the retrieved passages, stage timings and user feedback together so I could see where an answer lost its supporting text. I helped deploy the service on Kubernetes and monitored it with Prometheus and Grafana.
 
-### Self-service analytics for marketing
+**Analytics.** Comparing campaign channels used to take several rounds of requests between teams. I documented the metric definitions and integrated [SQLBot](https://github.com/dataease/SQLBot) so marketing colleagues could ask questions in plain language and see the numbers and charts.
 
-Which channels worked best for a campaign? Answering that used to take several rounds of requests between teams. I documented how campaign and channel metrics were calculated and integrated the open-source [SQLBot](https://github.com/dataease/SQLBot) project. The marketing team could then ask questions in plain language and see the figures and charts directly.
+**Team tools.** I wrote reusable skills for gathering sources, choosing topics and drafting WeChat articles. I also built a RAGFlow agent to help process engineers select parameters.
 
-I also wrote agent skills for gathering source material, choosing topics and drafting WeChat articles, and built a RAGFlow agent to help process engineers select parameters.
+</details>
 
-## Coding agents
+## Selected contributions
 
-### [Coding Agent Harness](https://github.com/wangyuxun6699/learn_claude_code_langchain) · From one tool to a resumable workflow
+- [Agent&nbsp;Console&nbsp;#11](https://github.com/ichliebewxy/Agent_Console/pull/11) · I deferred the SQLite version switch until the file, Milvus vectors and parent chunks were ready. Four injected failures left the old document searchable. A successful retry exposed only the new version.
+- [Agent&nbsp;Console&nbsp;#12](https://github.com/ichliebewxy/Agent_Console/pull/12) · Locking each session from history read to reply save preserved both question–answer pairs in concurrent JSON and streaming tests. Other sessions still run in parallel.
+- [TradingAgents-astock&nbsp;#83](https://github.com/simonlin1212/TradingAgents-astock/pull/83) · I traced structured output failures against live APIs, selected parameters by model capability and tested the resulting payloads.
+- [PilotDeck&nbsp;#357](https://github.com/OpenBMB/PilotDeck/pull/357) · The workspace picker was stuck on C. I added a drive list and manually checked Windows path handling.
+- [webqa-agent&nbsp;#145](https://github.com/MigoXLab/webqa-agent/pull/145) · I fixed Windows signal handling and MCP startup, then added five regression tests.
 
-I put together **17 runnable chapters** on how coding agents like Claude Code work. In [the first chapter](https://github.com/wangyuxun6699/learn_claude_code_langchain/tree/main/s01_agent_loop), I give LangChain’s `create_agent` a single shell tool. You can watch the model run a command, read the result and decide what to do next.
+<details>
+<summary>Model-specific parameters and Windows compatibility</summary>
 
-[Chapter 16](https://github.com/wangyuxun6699/learn_claude_code_langchain/tree/main/s16_workflow_runtime) tackles an expensive failure. Imagine reviewing several modules in parallel and then combining the findings. If the last step fails, do you pay for all those reviews again? I wrote each completed call to a journal. Resume with the original `runId` and the runtime can reuse results for calls whose inputs haven’t changed.
+**TradingAgents-astock.** DeepSeek V4 and Reasoner accept a tool schema but reject LangChain’s forced `tool_choice`. I kept the schema and omitted the forced choice. MiniMax M2 variants keep `tool_choice` and enable `reasoning_split` to keep reasoning out of the report.
 
-The [permission middleware](https://github.com/wangyuxun6699/learn_claude_code_langchain/tree/main/s03_permission) checks whether a tool needs approval before it runs. [Context compaction](https://github.com/wangyuxun6699/learn_claude_code_langchain/tree/main/s08_context_compact) can save a long command output to disk and leave a preview and a path in the conversation. In [the goal loop](https://github.com/wangyuxun6699/learn_claude_code_langchain/tree/main/s17_goal_loop), a separate model call checks whether the run actually contains evidence that the tests passed.
+**OpenBMB / PilotDeck.** The file browser API lists accessible drives. Moving up from a drive root returns to that list. Typing `D:` adds the missing backslash and suggests folders at the root.
 
-### [Agent Console](https://github.com/ichliebewxy/Agent_Console) · What happens after a timeout?
+**MigoXLab / webqa-agent.** Flash exited at startup because Windows lacks `SIGHUP`. I registered and restored only supported signals, then used `shutil.which()` to resolve the `.cmd` launcher for `chrome-devtools-mcp`. Tests cover missing commands and explicit paths too.
 
-A tool saves a file. The connection drops before the reply gets back. If the agent retries, does it write the file twice?
+</details>
 
-I [tested this](https://github.com/ichliebewxy/Agent_Console/pull/37) by simulating a timeout after the first write. On the retry, I slipped in an extra read. That shifts the call order, so relying on position alone would make the write look new.
+[All merged pull requests by project →](https://github.com/wangyuxun6699/wangyuxun6699/blob/main/CONTRIBUTIONS.md)
 
-I matched each receipt to the run, step, tool and a digest of its normalized arguments. I also kept track of how often the same action occurred within an attempt. The retry produced **one write across two attempts**. A deliberate pair of identical writes in the same attempt still ran twice.
+## [VibeHard](https://ldcx.tech/vibehard)
 
-What if the log shows that the write started, but there’s no record of how it ended? The runtime pauses until someone checks the external system.
+I built this hardware design tool independently. The [full demo](https://github.com/user-attachments/assets/13885e61-ffdd-4156-a32a-5bc788998030) follows a **72 × 48 mm dual-camera board** from processor, memory and power chip selection through the bill of materials, camera connections, schematics and six-layer PCB routing.
 
-A crash during a file copy could leave a half-written workspace. I changed [how workspaces are published](https://github.com/ichliebewxy/Agent_Console/pull/16) so each version is built in a separate directory and activated in one atomic step. If the copy fails, the previous version stays intact.
-
-I also added [LangChain session checkpoints](https://github.com/ichliebewxy/Agent_Console/pull/42) and kept temporary permissions and recalled memories out of the saved conversation. For the [Vue redesign](https://github.com/ichliebewxy/Agent_Console/pull/41), I moved the folder, permissions and acceptance criteria next to the prompt. On a phone, you can open a drawer to see which tools ran.
-
-### Agent Console · When a retrieval hit misses half the answer
-
-I wrote [32 questions against five technical documents](https://github.com/ichliebewxy/Agent_Console/pull/39). One asked when a replacement document becomes visible and which file needs write access during troubleshooting. Milvus put the version-switching instructions first. The filename was missing from the top five results. Hit@5 still counted that as a success.
-
-This happened three times. Vector search returned a relevant passage for all 24 answerable questions and all the required evidence for only 21. I added citation checks and a second search for missing evidence. On that particular question, the second pass found `data/parent_chunks.json`.
-
-<p align="center">
-  <a href="https://github.com/ichliebewxy/Agent_Console/pull/40"><picture>
-    <source media="(max-width: 620px)" srcset="./assets/retrieval-compact-en.svg">
-    <img src="./assets/retrieval-en.svg" width="100%" alt="LangSmith evaluation on 32 questions. The baseline missed N01, N07 and N08. Both runs answered 24 of 24 answerable questions correctly. Correct abstentions rose from 5 of 8 to 8 of 8.">
-  </picture></a>
+<p>
+<a href="https://github.com/user-attachments/assets/13885e61-ffdd-4156-a32a-5bc788998030"><picture>
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 620px)" srcset="./assets/vibehard-layers-compact-still.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/vibehard-layers-still.svg">
+  <source media="(max-width: 620px)" srcset="./assets/vibehard-layers-compact.svg">
+  <img src="./assets/vibehard-layers.svg" width="100%" alt="The six layers of the VibeHard dual-camera PCB separate and reassemble. Click for the 50-second demo. Python, C++, TypeScript, LangChain, LangGraph, FastAPI, Vue.js and Docker.">
+</picture></a>
 </p>
 
-In [this LangSmith comparison](https://github.com/ichliebewxy/Agent_Console/pull/40), the baseline and final version both scored **24/24** on the answerable questions. The other eight had no answer in the documents. Three times, the baseline admitted it didn’t know and then guessed anyway. With evidence checks and targeted retrieval, correct abstentions went from **5/8 to 8/8**.
-
-## Hardware and design tools
-
-### [VibeHard](https://ldcx.tech/vibehard)
-
-This **50-second demo** starts with a brief for a dual-camera board. It follows the design from component selection and the bill of materials through the camera connections, schematics and six-layer PCB layout.
+**50-second demo · 00:31–00:41**　Follow the traces out of the dense BGA pads under the processor, then watch the six layers separate and reassemble into a populated 3D board.
 
 https://github.com/user-attachments/assets/13885e61-ffdd-4156-a32a-5bc788998030
 
-Watch the ten seconds from **00:31 to 00:41**. You can follow the traces out from the dense grid of pads under the processor. The six board layers then separate, and you get a 3D view of the assembled board.
+### [VibeBoard](https://github.com/wangyuxun6699/vibeborad_ts)
 
-### [VibeBoard](https://github.com/wangyuxun6699/vibeborad_ts) · Flashing hardware from the browser
+I unified [browser-based USB flashing](https://github.com/wangyuxun6699/vibeborad_ts/pull/1) for ESP32-S3, Huangshan and Nordic boards. With a **physical ESP32-S3** and Edge on Windows, I verified wrong-password rejection, flashing and reconnection after reboot.
 
-I brought [USB flashing for ESP32-S3, Huangshan and Nordic boards](https://github.com/wangyuxun6699/vibeborad_ts/pull/1) into one workbench. On the ESP32-S3, I wanted people to find out they’d mistyped a Wi-Fi password before flashing firmware, waiting for a reboot and digging through serial logs.
+<details>
+<summary>Can you catch a Wi-Fi typo before flashing?</summary>
 
-With [compatible provisioning firmware](https://github.com/wangyuxun6699/vibeborad_ts/pull/4), the browser asks the board to scan for nearby Wi-Fi networks over USB. The interface enables flashing once the board has authenticated and obtained an IP address via DHCP. I tested a wrong password, a successful flash and reconnection after reboot in Edge on Windows with a physical ESP32-S3. I later added [Bluetooth provisioning after the first flash and targeted OTA updates](https://github.com/wangyuxun6699/vibeborad_ts/pull/5).
+Previously, a bad password meant waiting for a reboot and digging through serial logs. With [compatible provisioning firmware](https://github.com/wangyuxun6699/vibeborad_ts/pull/4) installed, the browser asks the board to scan for networks over USB. Flashing unlocks after authentication and a DHCP lease. I later added [BluFi provisioning after the first flash and targeted OTA updates](https://github.com/wangyuxun6699/vibeborad_ts/pull/5).
 
-### Urban planning agent
+</details>
 
-I helped build an agent that turns a written brief into an urban plan. It extracts land uses, road layouts and architectural styles, then generates a proposal that takes floor area ratios, zoning rules and site boundaries into account.
+## Writing and other work
 
-I used QGIS and OpenStreetMap to prepare aerial views and their descriptions, trained SDXL 1.0 on those examples and deployed the service on an internal network with FastAPI. Planners can review each proposal and export it as a PDF or DXF drawing.
+My debugging notes on [CSDN](https://blog.csdn.net/kisbad) are in Chinese.
 
-## Selected merged pull requests
+[Resuming a task](https://blog.csdn.net/kisbad/article/details/163353753) · [Reading a LangSmith trace](https://blog.csdn.net/kisbad/article/details/163474766) · [Evaluating an agent](https://blog.csdn.net/kisbad/article/details/163605182)
 
-**Keeping documents searchable during replacement**　[Agent&nbsp;Console&nbsp;#11](https://github.com/ichliebewxy/Agent_Console/pull/11)
+<details>
+<summary>From competitive C++ to debugging agents</summary>
 
-If an upload failed halfway through replacing a document, the old copy could disappear from search. I staged the file, its Milvus vectors and its parent chunks under a new version, then switched the active version in SQLite once all three were ready. I injected failures during embedding, vector insertion, parent chunk storage and commit. The old version stayed searchable after each failure. After a successful retry, only the new version appeared in results.
+I learned C++ through competitive programming. I remember using BFS to find the largest connected component in a huge grid. Later, I drew the LL, LR, RR and RL rotations of an AVL tree on paper until I could follow every pointer. Today I use LangSmith traces to compare state before and after a failure.
 
-**Preventing lost messages in concurrent chats**　[Agent&nbsp;Console&nbsp;#12](https://github.com/ichliebewxy/Agent_Console/pull/12)
+[What competitive programming meant to me](https://blog.csdn.net/kisbad/article/details/159437144)
 
-Two requests in the same conversation could read the same history and overwrite each other’s replies. I made each turn acquire a session lock before reading history and hold it until the reply was saved. Other sessions can still run in parallel. I added tests that submit two questions at once and check the order of all four messages for both streamed and regular responses.
+</details>
 
-**Adapting structured output to DeepSeek and MiniMax**　[TradingAgents-astock&nbsp;#83](https://github.com/simonlin1212/TradingAgents-astock/pull/83)
+<details>
+<summary>Urban planning agent</summary>
 
-I compared how the live APIs handled structured output requests from LangChain. DeepSeek V4 and Reasoner accept a tool schema but reject the forced `tool_choice` that LangChain sends by default. I added a model capability table so the client could keep the schema and omit that parameter for those models. For MiniMax M2 models, I kept `tool_choice` and enabled `reasoning_split` to separate reasoning from the final report. The regression tests check the parameters sent to the model.
+I helped build an agent that extracts land uses, road layouts and architectural styles from a brief and generates plans subject to floor area ratios, zoning rules and site boundaries.
 
-**Switching drives in the Windows workspace picker**　[OpenBMB&nbsp;/&nbsp;PilotDeck&nbsp;#357](https://github.com/OpenBMB/PilotDeck/pull/357)
+I used QGIS and OpenStreetMap to prepare aerial views and captions, trained SDXL 1.0 on those examples and deployed the service on an internal network with FastAPI. Planners could review proposals and export PDF or DXF drawings.
 
-The picker opened in the user’s home directory on C with no way to reach a project on D. I added a drive list to the file browser API and made the Up button at a drive root return to that list. When a user types `D:`, the picker adds the missing backslash and suggests folders at the root of that drive.
-
-**Getting browser automation to start on Windows**　[MigoXLab&nbsp;/&nbsp;webqa-agent&nbsp;#145](https://github.com/MigoXLab/webqa-agent/pull/145)
-
-The Flash engine first failed because Windows lacks `SIGHUP`. Once past that, it couldn’t launch `chrome-devtools-mcp`. I limited signal registration and restoration to supported signals and used `shutil.which()` to locate the actual `.cmd` launcher before spawning the subprocess. I added five tests covering signal handling, missing commands and explicit executable paths.
-
-## C++ and writing
-
-I got into C++ through competitive programming. I still remember using BFS in C++ to find the largest connected component in a huge grid. Later, my scratch paper filled up with sketches of the four AVL rotations. I had to work out where each pointer was going before I could change the code.
-
-I wrote about [what competitive programming meant to me](https://blog.csdn.net/kisbad/article/details/159437144). I still work through state changes one step at a time when I debug an agent. These days I follow a LangSmith trace. Here are a few of my debugging notes in Chinese on [CSDN](https://blog.csdn.net/kisbad).
-
-[Resuming interrupted work](https://blog.csdn.net/kisbad/article/details/163353753) · [Reading a LangSmith trace](https://blog.csdn.net/kisbad/article/details/163474766) · [Evaluating an agent](https://blog.csdn.net/kisbad/article/details/163605182)
+</details>
