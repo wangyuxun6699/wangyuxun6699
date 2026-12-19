@@ -16,11 +16,11 @@
 <rect x="215" y="148" width="101.67" height="6" rx="3" fill="#ffcc70"/>
 <text x="439" y="159" text-anchor="end" fill="#f4f8ff" font-family="ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="23" font-weight="600">20/24</text>
 <text x="479" y="36" text-anchor="start" fill="#b2c5dc" font-family="system-ui,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="18" font-weight="500">/chat 延迟 P50</text>
-<rect x="479" y="89" width="122" height="6" rx="3" fill="#273b55"/>
-<rect x="479" y="89" width="15.31" height="6" rx="3" fill="#67e8dd"/>
+<rect x="479" y="89" width="103" height="6" rx="3" fill="#273b55"/>
+<rect x="479" y="89" width="12.92" height="6" rx="3" fill="#67e8dd"/>
 <text x="703" y="100" text-anchor="end" fill="#f4f8ff" font-family="ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="23" font-weight="600">1.51 秒</text>
-<rect x="479" y="148" width="122" height="6" rx="3" fill="#273b55"/>
-<rect x="479" y="148" width="108.81" height="6" rx="3" fill="#ffcc70"/>
+<rect x="479" y="148" width="103" height="6" rx="3" fill="#273b55"/>
+<rect x="479" y="148" width="91.86" height="6" rx="3" fill="#ffcc70"/>
 <text x="703" y="159" text-anchor="end" fill="#f4f8ff" font-family="ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="23" font-weight="600">10.70 秒</text>
 <text x="743" y="36" text-anchor="start" fill="#b2c5dc" font-family="system-ui,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="18" font-weight="500">实际模型请求</text>
 <rect x="743" y="89" width="122" height="6" rx="3" fill="#273b55"/>

@@ -1,4 +1,4 @@
-<h1 align="center">王宇讯 · AI Agent Engineer</h1>
+<h1 align="center">王宇讯 · AI Agent&nbsp;Engineer</h1>
 <p align="center"><strong>Coding&nbsp;Agent · Agent&nbsp;Runtime · Agent&nbsp;Evaluation</strong></p>
 
 <p>
@@ -9,19 +9,19 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/wangyuxun6699/wangyuxun6699/blob/main/README.en.md"><strong>English</strong></a> · <a href="#user-content-agent-console">Console</a> · <a href="#user-content-coding-agent-harness">Harness</a> · <a href="#user-content-华工激光">实习</a> · <a href="#user-content-精选开源贡献">开源</a> · <a href="#user-content-vibehard">硬件</a> · <a href="https://blog.csdn.net/kisbad">CSDN</a>
+  <a href="https://github.com/wangyuxun6699/wangyuxun6699/blob/main/README.en.md"><strong>English</strong></a> · <a href="#user-content-agent-console">Console</a> · <a href="#user-content-coding-agent-harness">Harness</a> · <a href="#user-content-精选开源贡献">PR</a> · <a href="#user-content-vibehard">硬件</a>
 </p>
 
 **写入成功，回传超时。Agent 该重试吗？**<br>
-我在找 AI Agent 工程师岗位。我用 Python、LangChain 和 LangGraph 开发编程智能体，研究怎样恢复失败的任务、验证交付结果。
+我在找 AI Agent 工程师岗位。我用 Python、LangChain 和 LangGraph 开发编程智能体，关注恢复与验收。欢迎在 [CSDN](https://blog.csdn.net/kisbad) 交流。
 
 - [超时重试](https://github.com/ichliebewxy/Agent_Console/blob/main/docs/agent-review/probe_retry.py)　重试时插入一次读取，**两次尝试只触发一次模拟写入**。
 - [执行策略](https://github.com/ichliebewxy/Agent_Console/blob/main/evals/live_results.json)　24 个合成短任务，直接执行正确交付 **22 个**，规划工作流 **20 个**。
-- [华工激光](#user-content-华工激光)　候选片段从 50 减到 20，**重排耗时从 12.6 秒降到 2.8 秒**，Recall@5 仍在 98% 以上。
+- [华工激光](#user-content-华工激光)　候选从 50 减到 20，**重排耗时从 12.6 秒降至 2.8 秒**，Recall@5 ≥ 98%。
 
 ## [Agent Console](https://github.com/ichliebewxy/Agent_Console)
 
-我在上游仓库实现了[工具回执、工作流恢复和交付验收](https://github.com/ichliebewxy/Agent_Console/pull/37)，也参与了会话记忆和检索评测。
+我为上游项目实现了[工具回执、工作流恢复和交付验收](https://github.com/ichliebewxy/Agent_Console/pull/37)，也参与了会话记忆和检索评测。
 
 ### 重试时，怎样认出同一次写入？
 

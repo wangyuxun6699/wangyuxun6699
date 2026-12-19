@@ -1,4 +1,4 @@
-<h1 align="center">王宇讯 · AI Agent Engineer</h1>
+<h1 align="center">王宇讯 · AI Agent&nbsp;Engineer</h1>
 <p align="center"><strong>Coding&nbsp;Agent · Agent&nbsp;Runtime · Agent&nbsp;Evaluation</strong></p>
 
 <p>
@@ -9,11 +9,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/wangyuxun6699"><strong>中文</strong></a> · <a href="#agent-console">Console</a> · <a href="#coding-agent-harness">Harness</a> · <a href="#hglaser">HGLaser</a> · <a href="#selected-contributions">PRs</a> · <a href="#vibehard">PCB</a> · <a href="https://blog.csdn.net/kisbad">CSDN</a>
+  <a href="https://github.com/wangyuxun6699"><strong>中文</strong></a> · <a href="#agent-console">Console</a> · <a href="#coding-agent-harness">Harness</a> · <a href="#selected-contributions">PRs</a> · <a href="#vibehard">PCB</a>
 </p>
 
 **The file is on disk, but the reply timed out. Should the agent write it again?**<br>
-I’m YuXun Wang, looking for an AI agent engineering role. I use Python, LangChain and LangGraph to build coding agents that can recover from failures and check their own work.
+I’m YuXun Wang, looking for an AI agent engineering role. I build coding agents in Python with LangChain and LangGraph, focusing on recovery and evaluation. Reach me on [CSDN](https://blog.csdn.net/kisbad).
 
 - [Retries](https://github.com/ichliebewxy/Agent_Console/blob/main/docs/agent-review/probe_retry.py) · I added a read on retry. **Two attempts produced one simulated write.**
 - [Execution](https://github.com/ichliebewxy/Agent_Console/blob/main/evals/live_results.json) · On 24 short synthetic tasks, direct execution passed **22** and the planning workflow passed **20**.
