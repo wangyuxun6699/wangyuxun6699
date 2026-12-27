@@ -9,19 +9,20 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/wangyuxun6699/wangyuxun6699/blob/main/README.en.md"><strong>English</strong></a> · <a href="#user-content-agent-console">Console</a> · <a href="#user-content-coding-agent-harness">Harness</a> · <a href="#user-content-精选开源贡献">PR</a> · <a href="#user-content-vibehard">硬件</a>
+  <a href="https://github.com/wangyuxun6699/wangyuxun6699/blob/main/README.en.md"><strong>English</strong></a> · <a href="#user-content-agent-console">Console</a> · <a href="#user-content-coding-agent-harness">Harness</a> · <a href="#user-content-上海蔚来汽车有限公司">蔚来</a> · <a href="#user-content-精选开源贡献">PR</a> · <a href="#user-content-vibehard">硬件</a>
 </p>
 
 **写入成功，回传超时。Agent 该重试吗？**<br>
-我在找 AI Agent 工程师岗位。我用 Python、LangChain 和 LangGraph 开发编程智能体，关注恢复与验收。欢迎在 [CSDN](https://blog.csdn.net/kisbad) 交流。
+我目前在蔚来做大模型应用开发实习，参与企业知识检索与数据治理。我也用 Python、LangChain 和 LangGraph 开发编程智能体，关注任务恢复与交付验收。正在寻找 AI Agent 工程师岗位，欢迎在 [CSDN](https://blog.csdn.net/kisbad) 交流。
 
 - [超时重试](https://github.com/ichliebewxy/Agent_Console/blob/main/docs/agent-review/probe_retry.py)　重试时插入一次读取，**两次尝试只触发一次模拟写入**。
 - [执行策略](https://github.com/ichliebewxy/Agent_Console/blob/main/evals/live_results.json)　24 个合成短任务，直接执行正确交付 **22 个**，规划工作流 **20 个**。
+- [蔚来](#user-content-上海蔚来汽车有限公司)　测试中，检索 P95 **从 4.2 秒降至 3.1 秒**，字段映射 Top-1 命中率**从 76% 提升到 88%**。
 - [华工激光](#user-content-华工激光)　候选从 50 减到 20，**重排耗时从 12.6 秒降至 2.8 秒**，Recall@5 ≥ 98%。
 
 ## [Agent Console](https://github.com/ichliebewxy/Agent_Console)
 
-我为上游项目实现了[工具回执、工作流恢复和交付验收](https://github.com/ichliebewxy/Agent_Console/pull/37)，也参与了会话记忆和检索评测。
+这是我开发的多智能体与 RAG 工作台。我实现了[工具回执、工作流恢复和交付验收](https://github.com/ichliebewxy/Agent_Console/pull/37)，也参与了会话记忆和检索评测。
 
 ### 重试时，怎样认出同一次写入？
 
@@ -95,6 +96,15 @@
 
 </details>
 
+<details>
+<summary>文档替换、并发消息和提示词变更，分别怎么验证？</summary>
+
+- [文档替换](https://github.com/ichliebewxy/Agent_Console/pull/11)　替换同名文档时，等文件、Milvus 向量和父块全部就绪再切换 SQLite 版本指针。四处故障注入都能搜到旧版，成功重试后只命中新版。
+- [并发消息](https://github.com/ichliebewxy/Agent_Console/pull/12)　同一会话在读历史前加锁，保存回复后释放。普通和流式并发测试都保住了两问两答的顺序，不同会话仍能并行。
+- [GEPA 提示词优化](https://github.com/ichliebewxy/Agent_Console/pull/43)　我把 32 道题分成 16 道训练题、8 道验证题和 8 道留出题。只有验证集准确率提高、留出集准确率没有下降且原规则未变，才允许手动启用新的片段判分提示词。[使用说明与示例](https://github.com/ichliebewxy/Agent_Console/pull/44)
+
+</details>
+
 ## [Coding Agent Harness](https://github.com/wangyuxun6699/learn_claude_code_langchain)
 
 我沿用 [shareAI-lab/learn-claude-code](https://github.com/shareAI-lab/learn-claude-code) 的章节结构，用 Python 重构了 **17 章**可运行示例。LangChain 提供模型、工具和中间件接口，LangGraph 驱动模型与工具之间的循环，传递每一步的消息状态。
@@ -112,6 +122,42 @@
 在仓库根目录安装[依赖](https://github.com/wangyuxun6699/learn_claude_code_langchain/blob/main/requirements.txt)后运行第 16 章。比较两次运行的 `agents` 计数和日志中的缓存命中记录。
 
 `python -m s16_workflow_runtime.code demo`
+
+</details>
+
+## 上海蔚来汽车有限公司
+
+**大模型应用开发实习生**　2026 年 10 月至今
+
+我参与开发企业知识管理与数据治理平台。业务人员可以用自然语言检索文档、查询数据，也可以让 Agent 找到业务表，把字段映射到本体。涉及修改时，Agent 先提交提案，由人审核后再写入。
+
+- **知识检索。** 我搭建了多模态文档处理和 LightRAG 检索流程。先在 Milvus 中按来源过滤、分页取回指定文档范围内的候选，再用 RRF 融合 BM25 与向量召回结果，最后重排。在 150 条测试查询中，检索阶段的 **P95 从 4.2 秒降至 3.1 秒**，降低约 26%。
+- **字段映射。** 我让 Agent 在 DataSight 中搜表、导入字段，先用规则筛选候选，再由大模型排序。模型异常时回退到规则排序，同时检查类型和语义冲突、主键非空和唯一性。在 200 条人工标注样本上，与纯规则排序相比，**Top-1 命中率从 76% 提升到 88%**，提高了 12 个百分点。
+
+<details>
+<summary>旧 Worker 恢复后，怎样防止它覆盖新结果？</summary>
+
+我把 API、Pipeline 和 Query/MCP 放在不同的运行时里，保留模块化单体的代码结构。任务先经过并发准入检查，Worker 用 PostgreSQL 的 `SKIP LOCKED` 认领任务，通过心跳续租。租约过期后，其他 Worker 可以接管。
+
+旧 Worker 仍可能带着迟到的结果回来。提交时，我在同一个事务里校验租约和 Fence Token，只有当前持有者能写入结果。
+
+</details>
+
+<details>
+<summary>建模 Agent 能查什么，谁来批准修改？</summary>
+
+平台支持 NL2SQL 和 NL2Cypher。我用本体视图限定可查询的范围，检查 Cypher 语法树（AST），再用 `EXPLAIN` 检查执行计划。
+
+我基于 OW 和 pi Runtime 开发多轮建模 Agent，按需加载 Skill。业务凭据与模型隔离，由 `ToolExecutor` 核对用户委托、工具白名单、空间和本体权限。提案还要通过依赖检查、版本校验和人工审核才能写入本体。
+
+</details>
+
+<details>
+<summary>工具写入后断线，Agent 从哪里继续？</summary>
+
+我记录每次引用的文档和代码版本，通过 SSE 同步进度，用快照和检查点恢复已确认的上下文。并发更新由乐观锁控制，同一调用通过调用 ID 和参数指纹匹配已有回执。
+
+如果写入结果未知，Agent 会暂停重放。能用幂等键核对的先对账，仍无法确定的交给人工确认。
 
 </details>
 
@@ -136,8 +182,10 @@
 
 ## 精选开源贡献
 
-- [Agent&nbsp;Console&nbsp;#11](https://github.com/ichliebewxy/Agent_Console/pull/11)　替换同名文档时，等文件、Milvus 向量和父块全部就绪再切换 SQLite 版本指针。四处故障注入都能搜到旧版，成功重试后只命中新版。
-- [Agent&nbsp;Console&nbsp;#12](https://github.com/ichliebewxy/Agent_Console/pull/12)　同一会话在读历史前加锁，保存回复后释放。普通和流式并发测试都保住了两问两答的顺序，不同会话仍能并行。
+我提交的 **14 个 PR** 已在 **6 个开源仓库**合并，其中包括以下改动。
+
+- [octog&nbsp;#81](https://github.com/octog/octog/pull/81)　我修复了子任务 ID 冲突和租约计时问题。崩溃恢复时，任务状态、恢复事件与 Outbox 消息在同一事务里提交，任一步失败就整体回滚。
+- [octog&nbsp;#82](https://github.com/octog/octog/pull/82)　我让就绪探测最多读取一条任务记录，把监控聚合交给 SQLite。在 10 万条任务的本地测试库上，`/readyz` 响应耗时中位数为 **0.56 毫秒**。
 - [TradingAgents-astock&nbsp;#83](https://github.com/simonlin1212/TradingAgents-astock/pull/83)　我用真实 API 排查结构化输出失败，按模型能力分派参数，并用回归测试核对请求。
 - [PilotDeck&nbsp;#357](https://github.com/OpenBMB/PilotDeck/pull/357)　工作区选择器困在 C 盘。我加了盘符列表，手动核对盘符跳转和路径补全。
 - [webqa-agent&nbsp;#145](https://github.com/MigoXLab/webqa-agent/pull/145)　修复 Windows 下的信号注册和 MCP 启动，补了 5 个测试。
@@ -157,7 +205,7 @@
 
 ## [VibeHard](https://ldcx.tech/vibehard)
 
-我独立开发了这套硬件设计工具，用它设计了一块 **72 × 48 mm 双摄核心板**。从主控、内存和电源管理芯片选型，到物料清单、双摄连接、原理图和六层 PCB 布线，都能在[完整演示](https://github.com/user-attachments/assets/13885e61-ffdd-4156-a32a-5bc788998030)里看到。
+我独立开发了这套硬件设计工具，已有 **50+ 人**使用。我用它设计了一块 **72 × 48 mm 双摄核心板**。从主控、内存和电源管理芯片选型，到物料清单、双摄连接、原理图和六层 PCB 布线，都能在[完整演示](https://github.com/user-attachments/assets/13885e61-ffdd-4156-a32a-5bc788998030)里看到。
 
 <p>
 <a href="https://github.com/user-attachments/assets/13885e61-ffdd-4156-a32a-5bc788998030"><picture>

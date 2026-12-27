@@ -4,7 +4,55 @@
 
 以下 PR 按项目整理，日期采用 GitHub 记录的合并时间（UTC）。
 
-## 上游项目
+## 开源贡献
+
+以下 6 个外部仓库合并了我提交的 14 个 PR。个人项目的记录另列。
+
+### [octog/octog](https://github.com/octog/octog)
+
+| 合并时间 | PR | 改动 |
+| --- | --- | --- |
+| 2026-12-26 | [#82](https://github.com/octog/octog/pull/82) | 优化就绪探测、监控聚合与超时任务分页扫描 |
+| 2026-12-26 | [#81](https://github.com/octog/octog/pull/81) | 修复子任务 ID 冲突、租约计时与崩溃恢复记录不一致 |
+| 2026-12-26 | [#80](https://github.com/octog/octog/pull/80) | 统一 Unix 和 Windows 目录扫描的排序、预算与断点续扫逻辑 |
+| 2026-12-26 | [#79](https://github.com/octog/octog/pull/79) | 统一任务请求的 Schema 约束与 HTTP 校验规则 |
+| 2026-12-26 | [#78](https://github.com/octog/octog/pull/78) | 修复 macOS 上非 UTF-8 文件名测试的样本创建问题 |
+| 2026-12-26 | [#77](https://github.com/octog/octog/pull/77) | 补齐 Unix 主程序独立构建所需的 rustix/std 依赖 |
+| 2026-12-25 | [#61](https://github.com/octog/octog/pull/61) | 为 Windows 进程管理工具 taskkill 传入 SystemRoot |
+
+### [agentic-os-org/ANOLISA](https://github.com/agentic-os-org/ANOLISA)
+
+| 合并时间 | PR | 改动 |
+| --- | --- | --- |
+| 2026-12-23 | [#14484](https://github.com/agentic-os-org/ANOLISA/pull/14484) | 支持从检查点分叉工作区，并将选中的分支提升为主工作区 |
+
+### [simonlin1212/TradingAgents-astock](https://github.com/simonlin1212/TradingAgents-astock)
+
+| 合并时间 | PR | 改动 |
+| --- | --- | --- |
+| 2026-07-30 | [#83](https://github.com/simonlin1212/TradingAgents-astock/pull/83) | 按模型能力适配 DeepSeek 和 MiniMax 结构化输出 |
+| 2026-07-10 | [#75](https://github.com/simonlin1212/TradingAgents-astock/pull/75) | 校验新闻工具参数，允许 Agent 修正参数后继续 |
+| 2026-07-30 | [#84](https://github.com/simonlin1212/TradingAgents-astock/pull/84) | 规范股票代码，修复历史决策长期待结算的问题 |
+
+### [OpenBMB/PilotDeck](https://github.com/OpenBMB/PilotDeck)
+
+| 合并时间 | PR | 改动 |
+| --- | --- | --- |
+| 2026-07-07 | [#357](https://github.com/OpenBMB/PilotDeck/pull/357) | 支持 Windows 盘符切换及路径归一化 |
+
+### [MigoXLab/webqa-agent](https://github.com/MigoXLab/webqa-agent)
+
+| 合并时间 | PR | 改动 |
+| --- | --- | --- |
+| 2026-07-02 | [#145](https://github.com/MigoXLab/webqa-agent/pull/145) | 修复 Windows 下的信号处理和 MCP 子进程启动 |
+
+### [allwayso/InstaMate](https://github.com/allwayso/InstaMate)
+
+| 合并时间 | PR | 改动 |
+| --- | --- | --- |
+| 2026-09-23 | [#17](https://github.com/allwayso/InstaMate/pull/17) | 同步作品展示和本地生成流程 |
+
+## 个人项目
 
 ### [ichliebewxy/Agent_Console](https://github.com/ichliebewxy/Agent_Console)
 
@@ -33,6 +81,8 @@
 
 | 合并时间 | PR | 改动 |
 | --- | --- | --- |
+| 2026-12-26 | [#44](https://github.com/ichliebewxy/Agent_Console/pull/44) | 补充 GEPA 使用指南、离线示例与模型配置说明 |
+| 2026-12-26 | [#43](https://github.com/ichliebewxy/Agent_Console/pull/43) | 接入 GEPA 优化知识库判分提示词，支持恢复原规则 |
 | 2026-12-12 | [#40](https://github.com/ichliebewxy/Agent_Console/pull/40) | 校验引文，按需补检并评测无依据时的拒答 |
 | 2026-12-12 | [#39](https://github.com/ichliebewxy/Agent_Console/pull/39) | 用 LangSmith 对比 96 次 Milvus 检索和 432 项评分 |
 | 2026-09-30 | [#24](https://github.com/ichliebewxy/Agent_Console/pull/24) | 拒绝空文档上传并保留已有版本 |
@@ -62,34 +112,6 @@
 | 2026-07-25 | [#6](https://github.com/ichliebewxy/Agent_Console/pull/6) | 更新工具调用气泡和文档 |
 | 2026-07-25 | [#5](https://github.com/ichliebewxy/Agent_Console/pull/5) | 优化后端处理流程、评分模型和前端展示 |
 | 2026-06-14 | [#3](https://github.com/ichliebewxy/Agent_Console/pull/3) | 完善 README |
-
-### [simonlin1212/TradingAgents-astock](https://github.com/simonlin1212/TradingAgents-astock)
-
-| 合并时间 | PR | 改动 |
-| --- | --- | --- |
-| 2026-07-30 | [#83](https://github.com/simonlin1212/TradingAgents-astock/pull/83) | 按模型能力适配 DeepSeek 和 MiniMax 结构化输出 |
-| 2026-07-10 | [#75](https://github.com/simonlin1212/TradingAgents-astock/pull/75) | 校验新闻工具参数，允许 Agent 修正参数后继续 |
-| 2026-07-30 | [#84](https://github.com/simonlin1212/TradingAgents-astock/pull/84) | 规范股票代码，修复历史决策长期待结算的问题 |
-
-### [OpenBMB/PilotDeck](https://github.com/OpenBMB/PilotDeck)
-
-| 合并时间 | PR | 改动 |
-| --- | --- | --- |
-| 2026-07-07 | [#357](https://github.com/OpenBMB/PilotDeck/pull/357) | 支持 Windows 盘符切换及路径归一化 |
-
-### [MigoXLab/webqa-agent](https://github.com/MigoXLab/webqa-agent)
-
-| 合并时间 | PR | 改动 |
-| --- | --- | --- |
-| 2026-07-02 | [#145](https://github.com/MigoXLab/webqa-agent/pull/145) | 修复 Windows 下的信号处理和 MCP 子进程启动 |
-
-### [allwayso/InstaMate](https://github.com/allwayso/InstaMate)
-
-| 合并时间 | PR | 改动 |
-| --- | --- | --- |
-| 2026-09-23 | [#17](https://github.com/allwayso/InstaMate/pull/17) | 同步作品展示和本地生成流程 |
-
-## 个人仓库
 
 ### [wangyuxun6699/learn_claude_code_langchain](https://github.com/wangyuxun6699/learn_claude_code_langchain)
 

@@ -9,19 +9,20 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/wangyuxun6699"><strong>中文</strong></a> · <a href="#agent-console">Console</a> · <a href="#coding-agent-harness">Harness</a> · <a href="#selected-contributions">PRs</a> · <a href="#vibehard">PCB</a>
+  <a href="https://github.com/wangyuxun6699"><strong>中文</strong></a> · <a href="#agent-console">Console</a> · <a href="#coding-agent-harness">Harness</a> · <a href="#nio">NIO</a> · <a href="#selected-contributions">PRs</a> · <a href="#vibehard">PCB</a>
 </p>
 
 **The file is on disk, but the reply timed out. Should the agent write it again?**<br>
-I’m YuXun Wang, looking for an AI agent engineering role. I build coding agents in Python with LangChain and LangGraph, focusing on recovery and evaluation. Reach me on [CSDN](https://blog.csdn.net/kisbad).
+I’m YuXun Wang, an LLM application development intern at NIO working on enterprise search and data governance. I also build coding agents with Python, LangChain and LangGraph, focusing on recovery and evaluation. I’m looking for an AI agent engineering role. Reach me on [CSDN](https://blog.csdn.net/kisbad).
 
 - [Retries](https://github.com/ichliebewxy/Agent_Console/blob/main/docs/agent-review/probe_retry.py) · I added a read on retry. **Two attempts produced one simulated write.**
 - [Execution](https://github.com/ichliebewxy/Agent_Console/blob/main/evals/live_results.json) · On 24 short synthetic tasks, direct execution passed **22** and the planning workflow passed **20**.
+- [NIO](#nio) · In testing, p95 retrieval latency fell **from 4.2 s to 3.1 s** and top-1 field mapping accuracy rose **from 76% to 88%**.
 - [HGLaser](#hglaser) · With 20 candidates instead of 50, **reranking fell from 12.6 s to 2.8 s** at ≥98% Recall@5.
 
 ## [Agent Console](https://github.com/ichliebewxy/Agent_Console)
 
-I contributed [tool receipts, workflow recovery and delivery checks](https://github.com/ichliebewxy/Agent_Console/pull/37) to this open-source workbench. I also worked on session memory and retrieval evaluation.
+Agent Console is my personal project, a workbench for multi-agent workflows and retrieval-augmented generation. I built [tool receipts, workflow recovery and delivery checks](https://github.com/ichliebewxy/Agent_Console/pull/37) and worked on session memory and retrieval evaluation.
 
 ### How can a retry recognize a previous write?
 
@@ -95,6 +96,15 @@ Both experiments used a small development set with no independent holdout. [#40]
 
 </details>
 
+<details>
+<summary>How do I test document replacement, concurrent messages and prompt changes?</summary>
+
+- [Document replacement](https://github.com/ichliebewxy/Agent_Console/pull/11) · I deferred the SQLite version switch until the file, Milvus vectors and parent chunks were ready. Four injected failures left the old document searchable. A successful retry exposed only the new version.
+- [Concurrent messages](https://github.com/ichliebewxy/Agent_Console/pull/12) · Locking each session from history read to reply save preserved both question–answer pairs in concurrent JSON and streaming tests. Other sessions still run in parallel.
+- [GEPA prompt optimization](https://github.com/ichliebewxy/Agent_Console/pull/43) · I split 32 questions into 16 training, 8 validation and 8 held-out examples. A reviewer can enable a new passage-grading prompt only if validation accuracy improves, held-out accuracy holds or improves, and the original rule is still current. [Guide and examples](https://github.com/ichliebewxy/Agent_Console/pull/44)
+
+</details>
+
 ## [Coding Agent Harness](https://github.com/wangyuxun6699/learn_claude_code_langchain)
 
 I adapted the **17 chapters** of [shareAI-lab/learn-claude-code](https://github.com/shareAI-lab/learn-claude-code) into runnable Python examples. I kept the chapter structure and rebuilt the examples around LangChain’s model, tool and middleware interfaces. LangGraph runs the model–tool loop and carries message state between steps.
@@ -112,6 +122,42 @@ In chapter 1, I give `create_agent` one shell tool. The model runs a command, re
 Install the [dependencies](https://github.com/wangyuxun6699/learn_claude_code_langchain/blob/main/requirements.txt) and run this from the repository root. Compare the `agents` counters and journal hits across both runs.
 
 `python -m s16_workflow_runtime.code demo`
+
+</details>
+
+## NIO
+
+**LLM Application Development Intern** · October 2026–present
+
+I work on an enterprise knowledge and data governance platform. Users can ask questions about documents and data, or ask an agent to find a table and map its fields to an ontology. The agent proposes changes for human review before applying them.
+
+- **Retrieval.** I built a multimodal ingestion pipeline and a LightRAG search workflow. I filtered by source and paginated through Milvus results to keep candidates within the selected documents, then combined BM25 and vector results with reciprocal rank fusion before reranking. Across 150 test queries, **p95 retrieval latency fell from 4.2 s to 3.1 s**, down about 26%.
+- **Field mapping.** I built an agent that finds tables in DataSight and imports their fields. Rules generate candidates, an LLM ranks them, and the system falls back to the rules if the model fails. It checks for type and semantic conflicts and verifies that primary keys are unique and non-null. On 200 manually labeled examples, **top-1 accuracy rose from 76% with rules alone to 88%**, a gain of 12 percentage points.
+
+<details>
+<summary>How do you stop a late worker from overwriting a newer result?</summary>
+
+I kept a modular monolith and ran the API, pipeline, and query/MCP workloads in separate runtimes. After a concurrency check, workers claim tasks with PostgreSQL’s `SKIP LOCKED` and renew leases through heartbeats. Another worker can take over when the lease expires.
+
+The original worker can still return with a result. I check the lease and fencing token in the same transaction that commits the result so only the current owner can write it.
+
+</details>
+
+<details>
+<summary>What can the agent query, and who approves ontology changes?</summary>
+
+The platform supports NL2SQL and NL2Cypher. I restricted graph queries to ontology views, inspected the Cypher abstract syntax tree (AST), and checked the execution plan with `EXPLAIN`.
+
+I built a multi-turn modeling agent with OW and pi Runtime that loads skills on demand. The model never receives business credentials. `ToolExecutor` checks delegated authority, the tool allowlist, and permissions for the workspace and ontology. Proposed changes must pass dependency and version checks and receive human approval before they are applied.
+
+</details>
+
+<details>
+<summary>How does the agent resume if the connection drops during a write?</summary>
+
+I track the versions of documents and code used as evidence, stream progress over SSE, and restore confirmed context from snapshots and checkpoints. I use optimistic locking for concurrent updates and match receipts by call ID and parameter fingerprint.
+
+If the outcome of a write is unknown, the agent pauses before retrying. It uses idempotency keys and reconciliation to check what happened and asks a person to resolve ambiguous cases.
 
 </details>
 
@@ -136,8 +182,10 @@ I assembled **300 business questions** for internal evaluation. Adding `bge-rera
 
 ## Selected contributions
 
-- [Agent&nbsp;Console&nbsp;#11](https://github.com/ichliebewxy/Agent_Console/pull/11) · I deferred the SQLite version switch until the file, Milvus vectors and parent chunks were ready. Four injected failures left the old document searchable. A successful retry exposed only the new version.
-- [Agent&nbsp;Console&nbsp;#12](https://github.com/ichliebewxy/Agent_Console/pull/12) · Locking each session from history read to reply save preserved both question–answer pairs in concurrent JSON and streaming tests. Other sessions still run in parallel.
+My **14 merged pull requests across 6 external repositories** include these changes.
+
+- [octog&nbsp;#81](https://github.com/octog/octog/pull/81) · I fixed subtask ID collisions and lease timing. On crash recovery, the task update, recovery event and outbox entry now commit or roll back together.
+- [octog&nbsp;#82](https://github.com/octog/octog/pull/82) · The readiness probe reads at most one task and SQLite aggregates the metrics. With 100,000 local test tasks, median `/readyz` latency was **0.56 ms**.
 - [TradingAgents-astock&nbsp;#83](https://github.com/simonlin1212/TradingAgents-astock/pull/83) · I traced structured output failures against live APIs, selected parameters by model capability and tested the resulting payloads.
 - [PilotDeck&nbsp;#357](https://github.com/OpenBMB/PilotDeck/pull/357) · The workspace picker was stuck on C. I added a drive list and manually checked Windows path handling.
 - [webqa-agent&nbsp;#145](https://github.com/MigoXLab/webqa-agent/pull/145) · I fixed Windows signal handling and MCP startup, then added five regression tests.
@@ -157,7 +205,7 @@ I assembled **300 business questions** for internal evaluation. Adding `bge-rera
 
 ## [VibeHard](https://ldcx.tech/vibehard)
 
-I built this hardware design tool independently. The [full demo](https://github.com/user-attachments/assets/13885e61-ffdd-4156-a32a-5bc788998030) follows a **72 × 48 mm dual-camera board** from processor, memory and power chip selection through the bill of materials, camera connections, schematics and six-layer PCB routing.
+I independently built VibeHard, a hardware design tool used by **50+ people**. The [full demo](https://github.com/user-attachments/assets/13885e61-ffdd-4156-a32a-5bc788998030) follows a **72 × 48 mm dual-camera board** from processor, memory and power chip selection through the bill of materials, camera connections, schematics and six-layer PCB routing.
 
 <p>
 <a href="https://github.com/user-attachments/assets/13885e61-ffdd-4156-a32a-5bc788998030"><picture>
